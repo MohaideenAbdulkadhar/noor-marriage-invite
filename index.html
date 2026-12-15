@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Imran and Samreen's Nikah</title>
+<meta name="claude:search" content="A scroll-through 3D wedding invitation for a Nikah. Guests descend from a night sky of lanterns to a white-domed mosque, pass through carved doors and an arched hall, light lanterns to reveal the date and venue, then reply and send duas. Gold, ivory and deep teal, with Arabic calligraphy, like an animated Islamic wedding card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fbf3e4;--soft:#e9dcc3;--gold:#e6c47c;--gold2:#b98a3c;--teal:#0c3b3a;--panel:rgba(7,22,26,.86);--rose:#f2b3bf;--line:rgba(230,196,124,.45)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#081226 linear-gradient(#0b1434,#2a2350 30%,#12302f 60%,#060b18);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(38px,6vw,64px);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+p{margin:0}
+a{color:var(--gold)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* chrome */
+.top{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}
+.mono{pointer-events:auto;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:rgba(20,10,14,.72);font:600 19px "Cormorant Garamond",serif;letter-spacing:.06em;cursor:pointer}
+.mono i{color:var(--gold);font-style:italic}
+.rail{position:fixed;z-index:20;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+.rail button{width:30px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.rail button::before{content:"";width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);background:transparent;transition:background .3s,transform .3s}
+.rail button[aria-current=true]::before{background:var(--gold);transform:rotate(45deg) scale(1.35)}
+@media(max-width:600px){.rail{display:none}main .names{flex-direction:column;align-items:center}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:18px;background:#070c22;transition:opacity 1.2s,visibility 1.2s;text-align:center}
+.ready .loader{opacity:0;visibility:hidden}
+.moon{width:74px;height:74px;border-radius:50%;box-shadow:-14px 8px 0 0 var(--gold);transform:rotate(-20deg);animation:pulse 2.4s ease-in-out infinite}
+.loader p{font:italic 500 22px "Cormorant Garamond",serif;color:var(--soft)}
+@keyframes pulse{50%{opacity:.55}}
+
+/* chapters */
+.ch{position:relative;z-index:1}
+.pin>.stage{background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(4,6,20,.32),transparent 75%);position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;align-content:center;text-align:center;padding:72px 22px 40px;gap:14px}
+.flow{display:grid;place-items:center;padding:30vh 16px}
+.shade{text-shadow:0 2px 3px rgba(0,0,0,.45),0 0 30px rgba(0,0,0,.6)}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;line-height:1.9}
+.bis{font-size:clamp(30px,5.4vw,56px);color:var(--gold)}
+.tr{font:italic 500 clamp(18px,2.4vw,24px) "Cormorant Garamond",serif;color:var(--soft)}
+.pre{font:italic 500 clamp(20px,2.6vw,28px) "Cormorant Garamond",serif;color:var(--soft);margin-top:10px}
+.names{font-size:clamp(50px,10.5vw,132px);display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.22em;line-height:1}
+.names span{background:linear-gradient(#fff8ea 15%,#e9c27a 80%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45));padding:0 .04em}
+.names span{text-shadow:none}
+.names .b{background-image:linear-gradient(#fff8ea 15%,#f0a9b8 85%)}
+.names .amp{font-style:italic;font-weight:500;background-image:linear-gradient(#f7deaa,#c99345)}
+.date{font:500 clamp(17px,2vw,21px) Jost,sans-serif;color:var(--gold);letter-spacing:.04em}
+.cue{margin-top:18px;min-height:44px;padding:10px 26px;border:1px solid var(--gold);border-radius:999px;background:rgba(10,8,22,.55);color:var(--ink);cursor:pointer;font-size:16px}
+.cue:hover{background:rgba(230,196,124,.2)}
+.hint{font-size:15px;color:var(--soft);max-width:56ch;padding:6px 16px;border-radius:999px;background:rgba(6,10,24,.55)}
+.fade{opacity:calc(var(--a,1));transition:opacity .2s linear}
+
+/* masjid */
+#masjid .stage{align-content:start;padding-top:max(13vh,80px)}
+#masjid .names{font-size:clamp(44px,8vw,104px)}
+.inv{font:italic 600 clamp(24px,3.4vw,38px) "Cormorant Garamond",serif}
+
+/* verse */
+.verse{max-width:900px;display:grid;gap:18px}
+.verse .ar{font-size:clamp(26px,4.4vw,48px);color:#fff4dc}
+.verse .en{font:italic 500 clamp(22px,3vw,34px)/1.3 "Cormorant Garamond",serif}
+.cite{color:#ffe3a6;font-size:16px}
+
+/* threshold */
+#threshold .stage{align-content:end;padding-bottom:9vh}
+
+/* panels */
+.panel{width:min(760px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel h2{text-align:center;margin-bottom:10px;color:var(--ink)}
+.panel .lead{text-align:center;color:var(--soft);max-width:56ch;margin:0 auto 24px}
+.orn{display:block;width:120px;height:14px;margin:6px auto 16px;background:radial-gradient(circle,var(--gold) 2.5px,transparent 3px) center/100% no-repeat,linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent) center/100% 1px no-repeat}
+
+/* families */
+.salam{font:italic 500 21px/1.5 "Cormorant Garamond",serif;text-align:center;color:var(--soft);max-width:54ch;margin:0 auto 30px}
+.scrolls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.scroll{--u:0;display:grid;justify-items:center;cursor:pointer;border:0;background:none;padding:0;text-align:center}
+.rod{width:100%;height:16px;border-radius:9px;background:linear-gradient(#7a4a22,#3b2010 60%,#6b3f1c);position:relative;z-index:2;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.rod::before,.rod::after{content:"";position:absolute;top:-4px;width:22px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a8,#b8862f 60%,#6d4a15)}
+.rod::before{left:-12px}.rod::after{right:-12px}
+.silk{width:92%;overflow:hidden;clip-path:inset(0 0 calc((1 - var(--u)) * 100%) 0);transition:clip-path .5s ease-out;padding:26px 18px 30px;display:grid;gap:8px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 12%,transparent 88%,rgba(0,0,0,.25)),var(--c);border-left:2px solid var(--gold2);border-right:2px solid var(--gold2);min-height:250px;align-content:center}
+.scroll .rod:last-child{transform:translateY(calc((var(--u) - 1) * 250px));transition:transform .5s ease-out}
+.silk .ar{color:var(--gold);font-size:20px}
+.silk h3{font-size:clamp(30px,4vw,40px);color:#fff6e2}
+.silk .of{font:italic 500 19px "Cormorant Garamond",serif;color:var(--gold)}
+.silk .par{font-size:17px;color:#f4e8d0}
+.tapnote{text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
+
+/* nikah */
+.meds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 26px}
+@media(max-width:640px){.meds{grid-template-columns:repeat(6,minmax(0,1fr))}.med{grid-column:span 2}.med:nth-child(4){grid-column:2/span 2}}
+.med{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--gold2);background:radial-gradient(circle at 50% 40%,#2a2016,#120d0a);display:grid;place-items:center;align-content:center;padding:8px;cursor:pointer;text-align:center;transition:background .6s,box-shadow .6s,border-color .6s}
+.med .k{font-size:13px;color:var(--gold)}
+.med .v{font:600 clamp(15px,1.9vw,19px)/1.15 "Cormorant Garamond",serif;display:none}
+.med .off{font-size:13px;color:var(--soft)}
+.med.lit{background:radial-gradient(circle at 50% 40%,#fff2cf,#e8b864 70%,#a8742a);color:#2a1606;border-color:#ffe3a3;box-shadow:0 0 30px rgba(255,190,90,.55)}
+.med.lit .k{color:#6b3d0c}.med.lit .v{display:block}.med.lit .off{display:none}
+.when{display:none;text-align:center}
+.all .when{display:block}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px;margin:6px auto 22px}
+.count div{border:1px solid var(--line);border-radius:14px;padding:10px 4px;background:rgba(0,0,0,.25)}
+.count b{display:block;font:600 clamp(30px,5vw,44px)/1 "Cormorant Garamond",serif;color:var(--gold)}
+.count span{font-size:13px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(#f3d892,#c99547);color:#2a1606;font-weight:500;text-decoration:none;cursor:pointer}
+.btn.ghost{background:rgba(0,0,0,.25);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hijri{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+
+/* venue */
+#venue{touch-action:pan-y}
+@media(min-width:901px){#venue.flow{justify-items:end;padding-right:6vw}#duas.flow{justify-items:start;padding-left:6vw}#duas .panel{width:min(560px,100%)}}
+#venue .panel{width:min(480px,100%)}
+@media(max-width:900px){#venue.flow{padding-top:70vh}}
+.vname{font:600 clamp(30px,4vw,40px) "Cormorant Garamond",serif;text-align:center}
+.addr{text-align:center;color:var(--soft);margin:6px 0 20px}
+.rot{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.rot button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(0,0,0,.3);cursor:pointer;font-size:20px}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--gold);min-height:32px}
+
+/* reply */
+.mihrab{width:min(640px,100%);border-radius:320px 320px 22px 22px/230px 230px 22px 22px;padding-top:clamp(70px,12vw,110px)}
+label,.lbl{display:block;font-size:15px;color:var(--soft);margin:18px 0 8px;text-align:center}
+.field{width:100%;min-height:50px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,248,234,.08);font-size:18px;text-align:center}
+textarea.field{min-height:96px;text-align:start;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input,.lamps input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;min-height:50px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);font-size:17px}
+.seg input:checked+label{background:linear-gradient(#f3d892,#c99547);color:#2a1606;border-color:var(--gold)}
+.seg input:focus-visible+label,.lamps input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.lamps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.lamps label{margin:0;display:grid;justify-items:center;gap:2px;cursor:pointer;color:var(--soft);font-size:14px;padding:4px 0;min-height:44px}
+.lamps label::before{content:"";width:16px;height:24px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:#3a2a1c;border:1px solid var(--gold2);transition:background .3s,box-shadow .3s}
+.lamps label.on::before{background:radial-gradient(circle at 50% 60%,#fff1c4,#ffb64a 60%,#c76f12);box-shadow:0 0 14px #ffb64a}
+.off-guests .guests{opacity:.35;pointer-events:none}
+.sealrow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+.seal{--h:0;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;position:relative;background:radial-gradient(circle at 40% 35%,#e65c6b,#a31d33 55%,#6d0f1f);box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.08);font:600 22px "Cormorant Garamond",serif;color:#ffd9c9;touch-action:none;user-select:none;-webkit-user-select:none}
+.seal::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--h) * 360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 61%,#000 62%);mask:radial-gradient(circle,transparent 61%,#000 62%)}
+.sealed .seal{animation:stamp .5s ease-out}
+@keyframes stamp{40%{transform:scale(.86)}}
+.status{text-align:center;margin-top:16px;min-height:1.5em;color:var(--gold)}
+.sent{display:none;text-align:center;margin-top:12px}
+.sealed .sent{display:block}
+
+/* duas */
+.mine{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.mine li{border-left:2px solid var(--gold);padding:6px 12px;background:rgba(255,248,234,.05);border-radius:0 8px 8px 0;font:italic 500 19px "Cormorant Garamond",serif}
+
+/* finale */
+#finale .stage{align-content:center}
+.close{display:grid;gap:14px;justify-items:center;opacity:var(--a,0);transition:opacity .6s}
+.close .names{font-size:clamp(44px,8vw,96px)}
+.sign{font:italic 500 21px "Cormorant Garamond",serif;color:var(--soft);max-width:44ch}
+.foot{position:relative;z-index:1;text-align:center;padding:0 16px 40px;font-size:13px;color:var(--soft)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.silk{clip-path:none}.scroll .rod:last-child{transform:none}.close{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="loader" role="status"><div class="moon"></div><p>Preparing your invitation…</p></div>
+
+<div class="top"><button class="mono" id="home" aria-label="Back to the beginning">N <i>&amp;</i> S</button></div>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<main>
+<section class="ch pin" id="sky" data-name="Bismillah" style="height:210vh">
+  <div class="stage shade">
+    <p class="ar bis" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="tr">In the name of Allah, the Most Gracious, the Most Merciful</p>
+    <p class="pre">The Nikah of</p>
+    <h1 class="names"><span class="g" data-c="groom">Noor Imran</span><span class="amp">&amp;</span><span class="b" data-c="bride">Samreen</span></h1>
+    <p class="date" data-c="dateLine"></p>
+    <button class="cue" data-go="masjid">Enter the invitation</button>
+  </div>
+</section>
+
+<section class="ch pin" id="masjid" data-name="The masjid" style="height:210vh">
+  <div class="stage shade">
+    <p class="pre">With the blessings of Allah and our elders</p>
+    <h2 class="names"><span class="g" data-c="groom"></span><span class="amp">&amp;</span><span class="b" data-c="bride"></span></h2>
+    <p class="inv">invite you to their Nikah</p>
+    <p class="date" data-c="dateLine"></p>
+    <p class="hint">Keep scrolling</p>
+  </div>
+</section>
+
+<section class="ch pin" id="verse" data-name="The verse" style="height:240vh">
+  <div class="stage shade">
+    <div class="verse">
+      <p class="ar fade" lang="ar" dir="rtl" id="v1">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+      <p class="en fade" id="v2">“And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
+      <p class="cite fade" id="v3">From Surah Ar-Rum, 30:21</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch pin" id="threshold" data-name="The threshold" style="height:230vh">
+  <div class="stage shade">
+    <h2>The Threshold</h2>
+    <p class="hint">Trace the star with your finger or mouse, brush the lanterns, or keep scrolling and the doors will open.</p>
+  </div>
+</section>
+
+<section class="ch flow" id="families" data-name="The families" style="min-height:250vh">
+  <div class="panel">
+    <h2>The Families</h2>
+    <span class="orn"></span>
+    <p class="salam">Assalamu alaikum wa rahmatullahi wa barakatuh. With gratitude to Allah, our families request the honour of your presence and your duas at the Nikah of their beloved children.</p>
+    <div class="scrolls">
+      <button class="scroll" style="--c:#0e4a44" aria-label="Unroll the groom's family scroll">
+        <span class="rod"></span>
+        <span class="silk"><span class="ar" lang="ar" dir="rtl">العريس</span><h3 data-c="groom"></h3><span class="of">son of</span><span class="par" data-c="groomParents"></span></span>
+        <span class="rod"></span>
+      </button>
+      <button class="scroll" style="--c:#6a1f38" aria-label="Unroll the bride's family scroll">
+        <span class="rod"></span>
+        <span class="silk"><span class="ar" lang="ar" dir="rtl">العروس</span><h3 data-c="bride"></h3><span class="of">daughter of</span><span class="par" data-c="brideParents"></span></span>
+        <span class="rod"></span>
+      </button>
+    </div>
+    <p class="tapnote">Tap a scroll to unroll it</p>
+  </div>
+</section>
+
+<section class="ch flow" id="nikah" data-name="The Nikah" style="min-height:260vh">
+  <div class="panel" id="nikahPanel">
+    <h2>The Nikah</h2>
+    <span class="orn"></span>
+    <p class="lead">Light the five lanterns to reveal the day. Tap a lantern above or a medallion below.</p>
+    <div class="meds" id="meds"></div>
+    <div class="when">
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="btns"><a class="btn" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+      <p class="hijri">The Hijri date is approximate and may shift by a day with the moon sighting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch flow" id="venue" data-name="The venue" style="min-height:220vh">
+  <div class="panel">
+    <h2>The Venue</h2>
+    <span class="orn"></span>
+    <p class="vname" data-c="venue"></p>
+    <p class="addr" data-c="address"></p>
+    <div class="btns" id="vlinks"></div>
+    <div class="rot"><button id="rl" aria-label="Turn the model left">‹</button><button id="rr" aria-label="Turn the model right">›</button></div>
+    <p class="tapnote">Drag sideways to turn the masjid</p>
+    <details><summary>Travel notes</summary><p data-c="notes"></p></details>
+  </div>
+</section>
+
+<section class="ch flow" id="reply" data-name="Your reply" style="min-height:220vh">
+  <form class="panel mihrab" id="rsvp" novalidate>
+    <h2>Your Reply</h2>
+    <p class="lead">Kindly reply by <span data-c="replyBy"></span>.</p>
+    <label for="rname">Your name</label>
+    <input class="field" id="rname" name="name" autocomplete="name" placeholder="Your name" required>
+    <span class="lbl">Will you join us?</span>
+    <div class="seg">
+      <input type="radio" name="att" id="att-y" value="yes" checked><label for="att-y">Joyfully attend</label>
+      <input type="radio" name="att" id="att-n" value="no"><label for="att-n">Regretfully decline</label>
+    </div>
+    <div class="guests">
+      <span class="lbl">A lantern for each guest</span>
+      <div class="lamps" id="lamps"></div>
+    </div>
+    <label for="rnote">A note for the family (optional)</label>
+    <textarea class="field" id="rnote" name="note" maxlength="300"></textarea>
+    <div class="sealrow"><button type="submit" class="seal" id="seal" aria-describedby="sealtip">N&amp;S</button><span id="sealtip">Press and hold the seal</span></div>
+    <p class="status" id="rstatus" aria-live="polite"></p>
+    <p class="sent"><a class="btn" id="wa" target="_blank" rel="noopener">Send your reply on WhatsApp</a></p>
+  </form>
+</section>
+
+<section class="ch flow" id="duas" data-name="Your duas" style="min-height:220vh">
+  <form class="panel" id="duaForm">
+    <h2>Send Your Duas</h2>
+    <span class="orn"></span>
+    <p class="lead">Write a dua for the couple. It will float on the fountain as a lantern, and you can send it to them.</p>
+    <label for="dua">Your dua</label>
+    <textarea class="field" id="dua" maxlength="240" placeholder="May Allah bless you both…"></textarea>
+    <div class="btns" style="margin-top:14px"><button class="btn" type="submit">Release a lantern</button><a class="btn ghost" id="duaWa" target="_blank" rel="noopener" hidden>Send it to the couple</a></div>
+    <ul class="mine" id="mine"></ul>
+  </form>
+</section>
+
+<section class="ch pin" id="finale" data-name="A thousand lanterns" style="height:280vh">
+  <div class="stage shade">
+    <button class="cue" id="lightAll">Light the first lantern</button>
+    <div class="close" id="close">
+      <p class="ar bis" lang="ar" dir="rtl" style="font-size:clamp(24px,4vw,40px)">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="tr">May Allah bless you both, shower His blessings upon you, and unite you in goodness</p>
+      <h2 class="names"><span class="g" data-c="groom"></span><span class="amp">&amp;</span><span class="b" data-c="bride"></span></h2>
+      <p class="sign">With your presence and your duas, our joy is complete. With love, the families of <span data-c="groom"></span> and <span data-c="bride"></span>.</p>
+      <button class="cue" data-go="masjid">Return to the masjid</button>
+    </div>
+  </div>
+</section>
+</main>
+<p class="foot">Made with love for the Nikah of <span data-c="groom"></span> and <span data-c="bride"></span>.</p>
+
+<script>setTimeout(()=>document.documentElement.classList.add('ready'),7000)</script>
+<script>
+/* ================= EDIT THE INVITATION DETAILS HERE ================= */
+const CONFIG = {
+  groom: 'Noor Imran',
+  bride: 'Samreen',
+  groomParents: "Father's name & Mother's name",
+  brideParents: "Father's name & Mother's name",
+  // Nikah start and end in India time (+05:30). Change the hour here.
+  start: '2026-12-28T11:00:00+05:30',
+  end:   '2026-12-28T13:00:00+05:30',
+  city: '',                      // e.g. 'Chennai'. Shown beside the date when filled
+  venue: 'Venue name',
+  address: 'Venue address, City',
+  mapUrl: '',                    // paste a Google Maps link. Empty = search by venue + address
+  phone: '',                     // family contact for calls, e.g. '+91 98765 43210'. Empty = no call button
+  whatsapp: '',                  // digits with country code, e.g. '919876543210'. Empty = guest picks the chat
+  replyBy: '24 December 2026',
+  notes: 'Parking, landmarks and travel notes go here.'
+};
+/* ==================================================================== */
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const S = window.S = {g: 0, lit: [0, 0, 0, 0, 0], rot: 0, duas: [], wave: 0, done: false, trace: 0,
+  reduced: matchMedia('(prefers-reduced-motion: reduce)').matches};
+const sm = (a, b, x) => (x = Math.min(1, Math.max(0, (x - a) / (b - a))), x * x * (3 - 2 * x));
+const tz = 'Asia/Kolkata', st = new Date(CONFIG.start), en = new Date(CONFIG.end);
+const fmt = (o, l = 'en-GB') => new Intl.DateTimeFormat(l, {timeZone: tz, ...o}).format(st);
+const weekday = fmt({weekday: 'long'}), dateLong = fmt({day: 'numeric', month: 'long', year: 'numeric'});
+const time = fmt({hour: 'numeric', minute: '2-digit', hour12: true}, 'en-US');
+let hijri = '';
+try {
+  const h = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {timeZone: tz, day: 'numeric', month: 'long', year: 'numeric'});
+  const p = {}; h.formatToParts(st).forEach(x => p[x.type] = x.value);
+  if (h.resolvedOptions().calendar.startsWith('islamic')) hijri = `${p.day} ${p.month} ${p.year} AH`;
+} catch {}
+const D = {...CONFIG, weekday, dateLong, time, hijri,
+  dateLine: [`${weekday}, ${dateLong}`, CONFIG.city].filter(Boolean).join(' · ')};
+$$('[data-c]').forEach(e => e.textContent = D[e.dataset.c] ?? '');
+const wa = t => `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t)}`;
+
+/* chapters, rail and scroll progress */
+const secs = $$('.ch'), rail = $('#rail');
+rail.innerHTML = secs.map((s, i) => `<button data-i="${i}" aria-label="${s.dataset.name}" title="${s.dataset.name}"></button>`).join('');
+const dots = [...rail.children];
+let B = [];
+const measure = () => B = secs.map(s => [s.offsetTop, s.offsetHeight]);
+measure(); addEventListener('resize', measure); addEventListener('load', measure);
+document.fonts?.ready.then(measure);
+const go = (s, how = S.reduced ? 'auto' : 'smooth') => {
+  const p = s.querySelector('.panel');
+  const y = p ? s.offsetTop + p.offsetTop - Math.max(16, (innerHeight - p.offsetHeight) / 2) : s.offsetTop + (s.id === 'sky' ? 0 : innerHeight * .2);
+  scrollTo({top: y, behavior: how});
+};
+rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(secs[+b.dataset.i]); });
+$$('[data-go]').forEach(b => b.addEventListener('click', () => go($('#' + b.dataset.go))));
+$('#home').addEventListener('click', () => scrollTo({top: 0, behavior: S.reduced ? 'auto' : 'smooth'}));
+
+const v = ['#v1', '#v2', '#v3'].map($), scrolls = $$('.scroll'), tapU = [0, 0];
+scrolls.forEach((b, i) => b.addEventListener('click', () => { tapU[i] = Math.min(1, tapU[i] + .5); }));
+const close = $('#close'), lightAll = $('#lightAll');
+lightAll.addEventListener('click', () => { S.wave ||= performance.now() / 1000; });
+let cur = -1;
+function tick() {
+  const y = scrollY; let i = 0;
+  for (let k = 0; k < B.length; k++) if (y >= B[k][0] - 2) i = k;
+  const last = i === B.length - 1;
+  const p = Math.min(1, Math.max(0, (y - B[i][0]) / (last ? Math.max(1, B[i][1] - innerHeight) : B[i][1])));
+  S.g = i + p; S.p = p;
+  if (i !== cur) { cur = i; dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); }
+  const pl = k => Math.min(1, Math.max(0, (y - B[k][0]) / B[k][1]));
+  const pv = pl(2);
+  [[.02, .12], [.14, .24], [.24, .3]].forEach(([a, b], k) => v[k].style.setProperty('--a', S.reduced ? 1 : sm(a, b, pv)));
+  const pf = pl(4);
+  scrolls.forEach((s, k) => s.style.setProperty('--u', Math.max(tapU[k], sm(.1 + k * .04, .22 + k * .04, pf))));
+  const pn = pl(5);
+  for (let k = 0; k < 5; k++) if (pn > .27 + k * .035) S.light(k);
+  if (i === 9 && p > .3) S.wave ||= performance.now() / 1000;
+  lightAll.hidden = !!S.wave;
+  close.style.setProperty('--a', S.done ? 1 : sm(.72, .88, i === 9 ? p : 0));
+  requestAnimationFrame(tick);
+}
+
+/* the Nikah: five lanterns, countdown, calendar */
+const meds = [['Day', weekday], ['Date', dateLong], ['Time', time], ['Hijri, approx.', hijri || 'To be announced'], ['Venue', CONFIG.venue]];
+$('#meds').innerHTML = meds.map((m, i) => `<button class="med" type="button" aria-label="Light lantern ${i + 1}"><span class="k">${m[0]}</span><span class="v"></span><span class="off">Light</span></button>`).join('');
+const medBtns = $$('.med');
+medBtns.forEach((b, i) => { b.querySelector('.v').textContent = meds[i][1]; b.addEventListener('click', () => S.light(i)); });
+let cd = 0;
+function countdown() {
+  if (cd) return;
+  const el = $('#count');
+  const draw = () => {
+    const s = Math.max(0, Math.floor((st - Date.now()) / 1000));
+    if (!s) { el.innerHTML = '<p style="grid-column:1/-1;font-size:20px">Alhamdulillah, the day of the Nikah has arrived.</p>'; clearInterval(cd); return; }
+    el.innerHTML = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+      .map((n, k) => `<div><b>${n}</b><span>${['Days', 'Hours', 'Minutes', 'Seconds'][k]}</span></div>`).join('');
+  };
+  draw(); cd = setInterval(draw, 1000);
+}
+S.light = i => {
+  if (S.lit[i]) return;
+  S.lit[i] = 1; medBtns[i].classList.add('lit');
+  medBtns[i].setAttribute('aria-label', `${meds[i][0]}: ${meds[i][1]}`);
+  if (S.lit.every(Boolean)) { $('#nikahPanel').classList.add('all'); countdown(); }
+};
+const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+$('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&' + new URLSearchParams({
+  text: `Nikah of ${CONFIG.groom} & ${CONFIG.bride}`, dates: `${z(st)}/${z(en)}`,
+  location: `${CONFIG.venue}, ${CONFIG.address}`, details: "Insha'Allah, we look forward to your presence and duas.", ctz: tz});
+
+/* venue links and model rotation */
+const links = [['Open in Maps', CONFIG.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${CONFIG.venue}, ${CONFIG.address}`)]];
+if (CONFIG.phone) links.push([`Call ${CONFIG.phone}`, 'tel:' + CONFIG.phone.replace(/[^\d+]/g, '')]);
+if (CONFIG.whatsapp) links.push(['WhatsApp the family', `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}`]);
+$('#vlinks').replaceChildren(...links.map(([t, h], k) => Object.assign(document.createElement('a'),
+  {className: k ? 'btn ghost' : 'btn', href: h, target: '_blank', rel: 'noopener', textContent: t})));
+const ven = $('#venue'); let drag = null;
+ven.addEventListener('pointerdown', e => { if (!e.target.closest('a,button,summary,details')) drag = {id: e.pointerId, x: e.clientX, r: S.rot}; });
+ven.addEventListener('pointermove', e => { if (drag && e.pointerId === drag.id) S.rot = drag.r + (e.clientX - drag.x) * .012; });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(n => ven.addEventListener(n, () => drag = null));
+$('#rl').addEventListener('click', () => S.rot -= .7);
+$('#rr').addEventListener('click', () => S.rot += .7);
+
+/* reply */
+const form = $('#rsvp'), rname = $('#rname'), status = $('#rstatus'), seal = $('#seal');
+$('#lamps').innerHTML = Array.from({length: 8}, (_, k) => `<input type="radio" name="n" id="n${k + 1}" value="${k + 1}"${k ? '' : ' checked'}><label for="n${k + 1}">${k + 1}</label>`).join('');
+const guests = () => +($('input[name=n]:checked')?.value || 1);
+const paint = () => { $$('#lamps label').forEach((l, k) => l.classList.toggle('on', k < guests())); form.classList.toggle('off-guests', $('#att-n').checked); };
+form.addEventListener('change', paint); paint();
+try {
+  const raw = location.hash.slice(1), h = decodeURIComponent(raw).replace(/[-_]+/g, ' ').trim();
+  if (h && !raw.startsWith('comment-') && !document.getElementById(raw) && !rname.value) rname.value = h;
+} catch {}
+const setH = x => seal.style.setProperty('--h', x);
+function sealIt() {
+  const name = rname.value.trim();
+  if (!name) { status.textContent = 'Please write your name first.'; rname.focus(); return; }
+  const yes = $('#att-y').checked, n = yes ? guests() : 0, note = $('#rnote').value.trim();
+  $('#wa').href = wa(`Assalamu alaikum! RSVP for the Nikah of ${CONFIG.groom} & ${CONFIG.bride} (${D.dateLine})\nName: ${name}\n` +
+    (yes ? `Attending, insha'Allah: ${n} guest${n > 1 ? 's' : ''}` : 'Regretfully unable to attend') + (note ? `\nNote: ${note}` : ''));
+  form.classList.remove('sealed'); void form.offsetWidth; form.classList.add('sealed'); setH(1);
+  status.textContent = (yes ? `Sealed with joy. JazakAllahu khairan, ${name}.` : `Thank you for letting us know, ${name}.`) + ' Now send it to the family.';
+}
+let raf = 0;
+seal.addEventListener('pointerdown', e => {
+  if (!rname.value.trim()) { e.preventDefault(); sealIt(); return; }
+  seal.setPointerCapture(e.pointerId);
+  const t0 = performance.now(); cancelAnimationFrame(raf);
+  const step = () => { const x = Math.min(1, (performance.now() - t0) / 900); setH(x); if (x < 1) raf = requestAnimationFrame(step); else { raf = 0; sealIt(); } };
+  raf = requestAnimationFrame(step);
+});
+const stopHold = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; setH(0); status.textContent = 'Keep holding the seal until the gold ring closes.'; } };
+seal.addEventListener('pointerup', stopHold); seal.addEventListener('pointercancel', stopHold);
+seal.addEventListener('contextmenu', e => e.preventDefault());
+seal.addEventListener('click', e => { if (e.detail > 0) e.preventDefault(); });
+form.addEventListener('submit', e => { e.preventDefault(); sealIt(); });
+
+/* duas */
+const KEY = 'nikah-duas', list = $('#mine'), dua = $('#dua');
+let mine = [];
+try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+const render = () => list.replaceChildren(...mine.map(t => Object.assign(document.createElement('li'), {textContent: t})));
+render(); S.duas.push(...mine.slice().reverse());
+$('#duaForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = dua.value.trim();
+  if (!t) { dua.focus(); return; }
+  mine = [t, ...mine].slice(0, 12);
+  try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {}
+  render(); S.duas.push(t);
+  const a = $('#duaWa'); a.href = wa(`A dua for ${CONFIG.groom} & ${CONFIG.bride}:\n${t}`); a.hidden = false;
+  dua.value = '';
+});
+
+/* test hook: ?at=5.3 jumps to that point of the journey */
+const at = parseFloat(new URLSearchParams(location.search).get('at'));
+if (!isNaN(at)) addEventListener('load', () => { measure(); const k = Math.floor(at); scrollTo({top: B[k][0] + (at - k) * (k === B.length - 1 ? B[k][1] - innerHeight : B[k][1]), behavior: 'instant'}); });
+requestAnimationFrame(tick);
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const S = window.S, P = 1.6, PI = Math.PI, Y = new THREE.Vector3(0, 1, 0);
+const small = matchMedia('(max-width: 700px)').matches;
+let seed = 11; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const V3 = a => new THREE.Vector3(...a);
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas: document.getElementById('gl'), powerPreference: 'high-performance'}); }
+catch (e) { document.documentElement.classList.add('ready'); throw e; }
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const maxDpr = Math.min(devicePixelRatio, small ? 1.5 : 1.75);
+let dpr = maxDpr;
+renderer.setPixelRatio(dpr);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0, 160, 950);
+const cam = new THREE.PerspectiveCamera(50, 1, .1, 3000);
+cam.position.set(0, 150, 120);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+
+/* ---------- painted textures ---------- */
+function tex(w, h, draw, rep) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+  return t;
+}
+function star(c, x, y, r, rot = 0) {
+  c.beginPath();
+  for (let i = 0; i < 16; i++) { const a = rot + i * PI / 8, q = i % 2 ? r * .7654 : r; c.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); }
+  c.closePath();
+}
+const marbleT = tex(512, 512, (c, w, h) => {
+  c.fillStyle = '#f2ece3'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1600; i++) { c.fillStyle = `rgba(${170 + R() * 80},${160 + R() * 80},${150 + R() * 80},.08)`; c.fillRect(R() * w, R() * h, 3, 3); }
+  for (let i = 0; i < 12; i++) {
+    c.strokeStyle = `rgba(150,138,130,${.05 + R() * .07})`; c.lineWidth = 1 + R() * 1.5; c.beginPath();
+    let x = R() * w, y = R() * h; c.moveTo(x, y);
+    for (let k = 0; k < 8; k++) { x += (R() - .3) * 90; y += (R() - .5) * 70; c.lineTo(x, y); }
+    c.stroke();
+  }
+}, [.2, .2]);
+const tileT = tex(256, 256, (c, s) => {
+  c.fillStyle = '#0d5263'; c.fillRect(0, 0, s, s);
+  for (const [x, y] of [[0, 0], [s, 0], [0, s], [s, s], [s / 2, s / 2]]) {
+    star(c, x, y, s * .34); c.fillStyle = '#f4ebd8'; c.fill(); c.strokeStyle = '#d4a24c'; c.lineWidth = 5; c.stroke();
+    star(c, x, y, s * .15, PI / 8); c.fillStyle = '#1d8091'; c.fill();
+  }
+  c.fillStyle = '#d4a24c';
+  for (const [x, y] of [[s / 2, 0], [0, s / 2], [s, s / 2], [s / 2, s]]) { c.beginPath(); c.arc(x, y, s * .05, 0, 7); c.fill(); }
+}, [.7, .7]);
+const floorT = tex(512, 512, (c, s) => {
+  c.fillStyle = '#efe7dc'; c.fillRect(0, 0, s, s);
+  c.strokeStyle = '#bfa68a'; c.lineWidth = 6; c.strokeRect(3, 3, s - 6, s - 6);
+  star(c, s / 2, s / 2, s * .3); c.fillStyle = '#e2c6b4'; c.fill(); c.strokeStyle = '#a88763'; c.lineWidth = 5; c.stroke();
+  star(c, s / 2, s / 2, s * .13, PI / 8); c.fillStyle = '#7d9c94'; c.fill();
+  for (const [x, y] of [[0, 0], [s, 0], [0, s], [s, s]]) { star(c, x, y, s * .14); c.fillStyle = '#9db1a8'; c.fill(); }
+}, [16, 23]);
+const domeT = tex(1024, 512, (c, w, h) => {
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0a2f4c'); g.addColorStop(1, '#0f4660');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#d8ad5a'; c.lineWidth = 4;
+  for (let i = 0; i < 16; i++) { c.beginPath(); c.moveTo(i * w / 16, 0); c.lineTo(i * w / 16, h); c.stroke(); }
+  c.fillStyle = '#e6be6c';
+  for (let i = 0; i < 16; i++) for (let j = 0; j < 6; j++) { star(c, (i + .5) * w / 16, 30 + j * 62, 13 - j); c.fill(); }
+  c.fillStyle = '#d8ad5a'; c.fillRect(0, h - 60, w, 60); c.fillStyle = '#0a2f4c';
+  for (let i = 0; i < 32; i++) { c.beginPath(); c.ellipse((i + .5) * w / 32, h - 26, 10, 18, 0, 0, 7); c.fill(); }
+});
+const doorT = tex(256, 512, (c, w, h) => {
+  c.fillStyle = '#4b2813'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 70; i++) { c.strokeStyle = `rgba(0,0,0,${.08 + R() * .12})`; c.lineWidth = 1 + R() * 2; const x = R() * w; c.beginPath(); c.moveTo(x, 0); c.bezierCurveTo(x + 8, h / 3, x - 8, h * 2 / 3, x + 4, h); c.stroke(); }
+  for (let r = 0; r < 4; r++) {
+    const x = 22, y = 18 + r * 123, pw = w - 44, ph = 105;
+    c.strokeStyle = '#2a1408'; c.lineWidth = 6; c.strokeRect(x, y, pw, ph);
+    c.strokeStyle = '#7d4a24'; c.lineWidth = 2; c.strokeRect(x + 6, y + 6, pw - 12, ph - 12);
+    star(c, w / 2, y + ph / 2, 34); c.strokeStyle = '#d0a04a'; c.lineWidth = 4; c.stroke();
+  }
+  c.fillStyle = '#e1b35c';
+  for (let y = 12; y < h; y += 24) for (const x of [8, w - 8]) { c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); }
+});
+const jaaliT = tex(256, 256, (c, s) => {
+  c.fillStyle = '#ffe2a6'; c.fillRect(0, 0, s, s);
+  c.strokeStyle = '#3b1d08'; c.lineWidth = 10;
+  for (const [x, y] of [[0, 0], [s, 0], [0, s], [s, s], [s / 2, s / 2]]) { star(c, x, y, s * .3); c.stroke(); star(c, x, y, s * .12, PI / 8); c.stroke(); }
+  c.lineWidth = 7; c.beginPath(); c.moveTo(0, s / 2); c.lineTo(s, s / 2); c.moveTo(s / 2, 0); c.lineTo(s / 2, s); c.stroke();
+}, [1, 1]);
+const lanternT = tex(256, 256, (c, w, h) => {
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffcf7e'); g.addColorStop(.5, '#fff3d2'); g.addColorStop(1, '#ff9c40');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#3a1a06'; c.lineWidth = 5;
+  for (let i = 0; i <= 6; i++) { c.beginPath(); c.moveTo(i * w / 6, 0); c.lineTo(i * w / 6, h); c.stroke(); }
+  for (const y of [.18, .82]) { c.fillStyle = '#3a1a06'; c.fillRect(0, y * h - 5, w, 10); }
+  c.lineWidth = 3;
+  for (let i = 0; i < 6; i++) { star(c, (i + .5) * w / 6, h / 2, 15); c.stroke(); }
+});
+const glowT = tex(128, 128, (c, s) => {
+  const g = c.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.3, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g; c.fillRect(0, 0, s, s);
+});
+const cloudT = tex(256, 256, (c, s) => {
+  for (let i = 0; i < 14; i++) {
+    const x = s * (.22 + R() * .56), y = s * (.4 + R() * .25), r = s * (.1 + R() * .16);
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.fillRect(0, 0, s, s);
+  }
+});
+const moonT = tex(256, 256, c => {
+  c.fillStyle = '#fff4d6'; c.beginPath(); c.arc(128, 128, 100, 0, 7); c.fill();
+  c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(170, 104, 92, 0, 7); c.fill();
+});
+const leafT = tex(256, 64, c => {
+  c.strokeStyle = '#4a5f2a'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 32); c.lineTo(256, 32); c.stroke();
+  for (let x = 6; x < 250; x += 5) {
+    const L = 27 * Math.sin(PI * x / 256) + 3;
+    c.strokeStyle = x % 10 ? '#5f8a3a' : '#4d7a30'; c.lineWidth = 2.6;
+    c.beginPath(); c.moveTo(x, 32); c.lineTo(x + 12, 32 - L); c.moveTo(x, 32); c.lineTo(x + 12, 32 + L); c.stroke();
+  }
+});
+const calT = tex(1024, 160, (c, w, h) => {
+  c.fillStyle = '#0b3a46'; c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#d4a24c'; c.lineWidth = 6; c.strokeRect(8, 8, w - 16, h - 16);
+});
+const paintCal = () => {
+  const c = calT.image.getContext('2d');
+  c.fillStyle = '#0b3a46'; c.fillRect(14, 14, 996, 132);
+  c.fillStyle = '#f1cf86'; c.font = '78px Amiri, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl';
+  c.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', 512, 86);
+  calT.needsUpdate = true;
+};
+document.fonts?.load('78px Amiri').then(paintCal, paintCal);
+
+/* ---------- materials ---------- */
+const std = o => new THREE.MeshStandardMaterial(o);
+const mMarble = std({map: marbleT, color: 0xe6dfd6, roughness: .42});
+const mMarble2 = std({map: marbleT, color: 0xe6dfd6, roughness: .42, side: THREE.DoubleSide});
+const mTile = std({map: tileT, roughness: .25, metalness: .1});
+const mGold = std({color: 0xe4b456, metalness: 1, roughness: .26});
+const mSand = std({color: 0xb5694a, roughness: .85});
+const mWood = std({map: doorT, roughness: .6});
+const mFloor = std({map: floorT, roughness: .5});
+const mGlow = new THREE.MeshBasicMaterial({map: jaaliT, color: new THREE.Color(1.7, 1.25, .8)});
+const mCal = new THREE.MeshBasicMaterial({map: calT});
+const WARM = new THREE.Color(2.9, 1.8, .8), DIM = new THREE.Color(.1, .07, .05);
+
+/* ---------- shape helpers ---------- */
+function arch(p, x, y0, w, h, k = .8, start = 'move') {
+  const hw = w / 2, r = w * k, th = Math.acos((hw - r) / r), hs = y0 + h - r * Math.sin(th);
+  if (start === 'move') p.moveTo(x - hw, y0); else if (start === 'line') p.lineTo(x - hw, y0);
+  p.lineTo(x - hw, hs);
+  p.absarc(x - hw + r, hs, r, PI, th, true);
+  p.absarc(x + hw - r, hs, r, PI - th, 0, true);
+  p.lineTo(x + hw, y0);
+  return hs;
+}
+const rise = (w, k = .8) => { const r = w * k; return r * Math.sin(Math.acos((w / 2 - r) / r)); };
+function wallGeo(W, H, D, open = [], holes = []) {
+  const s = new THREE.Shape(); s.moveTo(-W / 2, 0);
+  for (const [x, w, h, k] of [...open].sort((a, b) => a[0] - b[0])) arch(s, x, 0, w, h, k, 'line');
+  s.lineTo(W / 2, 0); s.lineTo(W / 2, H); s.lineTo(-W / 2, H);
+  for (const [x, y, w, h, k] of holes) { const p = new THREE.Path(); arch(p, x, y, w, h, k, 'move'); s.holes.push(p); }
+  return new THREE.ExtrudeGeometry(s, {depth: D, bevelEnabled: false, curveSegments: 10});
+}
+const domeGeo = (r, h, seg = 48) => new THREE.LatheGeometry(new THREE.SplineCurve(
+  [[1, 0], [1.07, .1], [1.12, .25], [1.06, .42], [.9, .58], [.64, .74], [.36, .87], [.14, .96], [.02, 1]]
+  .map(([x, y]) => new THREE.Vector2(x * r, y * h))).getPoints(40), seg);
+function mesh(geo, m, x = 0, y = 0, z = 0, parent) { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent?.add(o); return o; }
+function finial(s = 1) {
+  const g = new THREE.Group();
+  mesh(new THREE.SphereGeometry(.55, 16, 12), mGold, 0, .45, 0, g);
+  mesh(new THREE.CylinderGeometry(.12, .2, .8, 8), mGold, 0, 1.2, 0, g);
+  mesh(new THREE.SphereGeometry(.35, 16, 12), mGold, 0, 1.75, 0, g);
+  mesh(new THREE.CylinderGeometry(.07, .07, 1.4, 6), mGold, 0, 2.6, 0, g);
+  mesh(new THREE.TorusGeometry(.75, .13, 8, 32, PI * 1.45), mGold, 0, 3.95, 0, g).rotation.z = PI * .775;
+  g.scale.setScalar(s); return g;
+}
+const pillarGeo = new THREE.CylinderGeometry(.14, .16, 2.6, 8);
+function chhatri(s = 1) {
+  const g = new THREE.Group();
+  mesh(new THREE.CylinderGeometry(1.8, 1.9, .4, 8), mMarble, 0, .2, 0, g);
+  for (let i = 0; i < 6; i++) mesh(pillarGeo, mMarble, Math.cos(i * PI / 3) * 1.4, 1.7, Math.sin(i * PI / 3) * 1.4, g);
+  mesh(new THREE.CylinderGeometry(1.95, 1.8, .35, 8), mMarble, 0, 3.15, 0, g);
+  mesh(domeGeo(1.55, 2.6, 24), mMarble, 0, 3.3, 0, g);
+  const f = finial(.45); f.position.y = 5.85; g.add(f);
+  g.scale.setScalar(s); return g;
+}
+function minaret() {
+  const g = new THREE.Group();
+  mesh(new THREE.BoxGeometry(4.4, 5, 4.4), mMarble, 0, 2.5, 0, g);
+  for (const [y0, h, r0, r1] of [[5, 14, 1.85, 1.6], [19.6, 12, 1.55, 1.35], [32.2, 9, 1.3, 1.12]]) {
+    mesh(new THREE.CylinderGeometry(r1, r0, h, 8), mMarble, 0, y0 + h / 2, 0, g);
+    mesh(new THREE.CylinderGeometry(r0 + .1, r0 + .1, .3, 8), mGold, 0, y0 + .15, 0, g);
+    mesh(new THREE.CylinderGeometry(r1 + 1, r1 + .2, .6, 8), mMarble, 0, y0 + h + .3, 0, g);
+    mesh(new THREE.CylinderGeometry(r1 + 1, r1 + 1, .9, 8, 1, true), mMarble2, 0, y0 + h + 1.05, 0, g);
+  }
+  for (let i = 0; i < 8; i++) mesh(pillarGeo, mMarble, Math.cos(i * PI / 4) * .95, 43.1, Math.sin(i * PI / 4) * .95, g);
+  mesh(new THREE.CylinderGeometry(1.5, 1.3, .3, 8), mMarble, 0, 44.55, 0, g);
+  mesh(domeGeo(1.25, 2.4, 16), mMarble, 0, 44.7, 0, g);
+  const f = finial(.5); f.position.y = 47; g.add(f);
+  return g;
+}
+
+/* ---------- lanterns ---------- */
+const lanternGeo = new THREE.LatheGeometry([[0, -.62], [.1, -.6], [.24, -.48], [.33, -.22], [.36, .08], [.31, .3], [.2, .44], [.1, .52], [.05, .7], [0, .74]].map(([x, y]) => new THREE.Vector2(x, y)), 6);
+const capGeo = new THREE.ConeGeometry(.22, .3, 6);
+const chainGeo = new THREE.CylinderGeometry(.025, .025, 1, 4).translate(0, -.5, 0);
+function lantern(chain = 2, s = 1, lit = 1) {
+  const pivot = new THREE.Group();
+  if (chain > .01) { const c = mesh(chainGeo, mGold, 0, 0, 0, pivot); c.scale.y = chain; }
+  const mt = new THREE.MeshBasicMaterial({map: lanternT, color: (lit ? WARM : DIM).clone()});
+  const body = mesh(lanternGeo, mt, 0, -chain - .74 * s, 0, pivot); body.scale.setScalar(s);
+  mesh(capGeo, mGold, 0, -chain - .02 * s, 0, pivot).scale.setScalar(s);
+  return {pivot, body, mt, a: [0, 0], v: [0, 0], lit: 0};
+}
+function swing(L, dt) {
+  for (let k = 0; k < 2; k++) { L.v[k] += (-9 * L.a[k] - 1.2 * L.v[k]) * dt; L.a[k] += L.v[k] * dt; }
+  L.pivot.rotation.x = L.a[0]; L.pivot.rotation.z = L.a[1];
+}
+const o3 = new THREE.Object3D();
+
+/* ---------- sky ---------- */
+const skyG = new THREE.Group(); scene.add(skyG);
+const skyU = {top: {value: new THREE.Color()}, hor: {value: new THREE.Color()}, bot: {value: new THREE.Color()}, sunC: {value: new THREE.Color()}, sunD: {value: new THREE.Vector3(0, 1, 0)}, night: {value: 1}};
+skyG.add(new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), new THREE.ShaderMaterial({
+  uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+  vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `uniform vec3 top, hor, bot, sunC, sunD; uniform float night; varying vec3 vP;
+    void main(){ vec3 d = normalize(vP); float h = d.y;
+      vec3 c = h > 0. ? mix(hor, top, pow(smoothstep(0., .55, h), .8)) : mix(hor, bot, smoothstep(0., -.12, h));
+      float s = max(dot(d, normalize(sunD)), 0.);
+      c += sunC * (pow(s, 900.) * 2. * (1. - night) + pow(s, 14.) * .22 + pow(s, 3.) * .06);
+      gl_FragColor = vec4(c, 1.); }`
+})));
+const starPos = [];
+for (let i = 0; i < 2600; i++) { const v = new THREE.Vector3(R() * 2 - 1, R() * 1.05 - .05, R() * 2 - 1).normalize().multiplyScalar(1400); starPos.push(v.x, v.y, v.z); }
+const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+const starMat = new THREE.PointsMaterial({color: 0xfff6e0, size: small ? 1.6 : 2.1, sizeAttenuation: false, transparent: true, fog: false, depthWrite: false});
+skyG.add(new THREE.Points(starGeo, starMat));
+const moonDir = new THREE.Vector3(-.25, .4, -.88).normalize();
+const moonMat = new THREE.SpriteMaterial({map: moonT, color: new THREE.Color(2.6, 2.3, 1.7), fog: false, depthWrite: false, transparent: true});
+const moon = new THREE.Sprite(moonMat); moon.scale.set(85, 85, 1); moon.position.copy(moonDir).multiplyScalar(1100); skyG.add(moon);
+const haloMat = new THREE.SpriteMaterial({map: glowT, color: 0x8fa2ff, fog: false, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending, opacity: .4});
+const halo = new THREE.Sprite(haloMat); halo.scale.set(420, 420, 1); halo.position.copy(moon.position).multiplyScalar(1.01); skyG.add(halo);
+const cloudMat = new THREE.SpriteMaterial({map: cloudT, depthWrite: false, transparent: true, opacity: .9});
+for (let i = 0; i < 46; i++) {
+  const c = new THREE.Sprite(cloudMat), s = 70 + R() * 90;
+  c.scale.set(s * 1.8, s, 1); c.position.set((R() - .5) * 620, 48 + R() * 95, -330 + R() * 560);
+  if (Math.abs(c.position.x) < 40 && c.position.z > 40) c.position.x += 90 * Math.sign(c.position.x || 1);
+  scene.add(c);
+}
+const skyN = small ? 90 : 150, skyL = [];
+const skyMesh = new THREE.InstancedMesh(lanternGeo, new THREE.MeshBasicMaterial({map: lanternT, color: WARM.clone(), fog: false}), skyN);
+skyMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); skyMesh.frustumCulled = false; scene.add(skyMesh);
+while (skyL.length < skyN) {
+  const L = {x: (R() - .5) * 420, y: 40 + R() * 300, z: -320 + R() * 400, sp: 1.2 + R() * 2.6, ph: R() * 7, s: 2.2 + R() * 2};
+  if (Math.hypot(L.x, L.z - 120) > 40) skyL.push(L);
+}
+
+/* ---------- ground, garden, pool ---------- */
+{
+  const g = mesh(new THREE.PlaneGeometry(4000, 4000), std({color: 0x4f6b3c, roughness: 1})); g.rotation.x = -PI / 2; scene.add(g);
+}
+const plinth = mesh(new THREE.BoxGeometry(80, P, 116), [mSand, mSand, mFloor, mSand, mSand, mSand], 0, P / 2, -49); scene.add(plinth);
+for (const s of [-1, 1]) {
+  const w = mesh(new THREE.PlaneGeometry(4, 59), mMarble, s * 7.5, .02, 42.5); w.rotation.x = -PI / 2; scene.add(w);
+  scene.add(mesh(new THREE.BoxGeometry(.6, .45, 59.6), mMarble, s * 5, .22, 42.5));
+}
+for (const z of [13, 72]) scene.add(mesh(new THREE.BoxGeometry(10.6, .45, .6), mMarble, 0, .22, z));
+const water = new Reflector(new THREE.PlaneGeometry(9.4, 58.4), {textureWidth: 512, textureHeight: 512, color: 0x8aa0a8, clipBias: .003});
+water.rotation.x = -PI / 2; water.position.set(0, .3, 42.5); scene.add(water);
+const cyp = [], palms = [], trees = [];
+for (const s of [-1, 1]) {
+  for (let z = 16; z <= 58; z += 6) cyp.push([s * 10.5, z]);
+  for (let z = 14; z <= 56; z += 10) palms.push([s * 16.5, z]);
+  for (let z = 20; z <= 60; z += 10) palms.push([s * 24, z]);
+  palms.push([s * 43, 6], [s * 45, -18], [s * 44, -44], [s * 46, -72], [s * 44, -100]);
+}
+for (let i = 0; i < 320; i++) { const a = R() * PI * 2, r = 120 + R() * 150; trees.push([Math.cos(a) * r, Math.sin(a) * r - 20]); }
+{
+  const cm = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), std({color: 0x1d3a24, roughness: .95}), cyp.length + trees.length);
+  [...cyp, ...trees].forEach(([x, z], i) => {
+    const far = i >= cyp.length, h = far ? 4 + R() * 4 : 3.4;
+    o3.position.set(x, h, z); o3.rotation.set(0, 0, 0); o3.scale.set(far ? 9 + R() * 7 : .9, h, far ? 9 + R() * 7 : .9); o3.updateMatrix(); cm.setMatrixAt(i, o3.matrix);
+  });
+  scene.add(cm);
+  const trunkGeo = new THREE.CylinderGeometry(.2, .36, 9, 7, 8).translate(0, 4.5, 0);
+  const tp = trunkGeo.attributes.position;
+  for (let i = 0; i < tp.count; i++) tp.setX(i, tp.getX(i) + (tp.getY(i) / 9) ** 2 * 1.3);
+  trunkGeo.computeVertexNormals();
+  const frondGeo = new THREE.PlaneGeometry(4.6, 1.3, 8, 1).translate(2.3, 0, 0).rotateX(-PI / 2);
+  const fp = frondGeo.attributes.position;
+  for (let i = 0; i < fp.count; i++) fp.setY(i, fp.getY(i) - (fp.getX(i) / 4.6) ** 2 * 1.9);
+  frondGeo.computeVertexNormals();
+  const tm = new THREE.InstancedMesh(trunkGeo, std({color: 0x6e5641, roughness: .9}), palms.length);
+  const fm = new THREE.InstancedMesh(frondGeo, std({map: leafT, alphaTest: .45, side: THREE.DoubleSide, roughness: .8}), palms.length * 9);
+  palms.forEach(([x, z], i) => {
+    const ry = R() * PI * 2, sc = .85 + R() * .35;
+    o3.position.set(x, 0, z); o3.rotation.set(0, ry, 0); o3.scale.setScalar(sc); o3.updateMatrix(); tm.setMatrixAt(i, o3.matrix);
+    const top = new THREE.Vector3(1.3, 9, 0).applyAxisAngle(Y, ry).multiplyScalar(sc).add(o3.position);
+    for (let k = 0; k < 9; k++) {
+      o3.position.copy(top); o3.rotation.set(0, ry + k * .7 + R() * .3, .25 - R() * .5, 'YZX'); o3.scale.setScalar(sc);
+      o3.updateMatrix(); fm.setMatrixAt(i * 9 + k, o3.matrix);
+    }
+  });
+  scene.add(tm, fm);
+}
+
+/* ---------- the masjid ---------- */
+const doors = [];
+function mosqueGroup() {
+  const g = new THREE.Group();
+  const niches = [-16.5, -10.5, 10.5, 16.5].flatMap(x => [[x, 1.4, 3.4, 6.4], [x, 9, 3.4, 4.6]]);
+  mesh(wallGeo(44, 15, 1, [[0, 4.6, 7.8]], niches), [mMarble, mMarble], 0, 0, -1, g);
+  for (const [x, y, w, h] of niches) mesh(new THREE.PlaneGeometry(w, h), mGlow, x, y + h / 2, -1.02, g);
+  mesh(wallGeo(16, 22, 2.6, [[0, 10, 17.5]]), [mTile, mMarble], 0, 0, 0, g);
+  const tp = new THREE.Path(); arch(tp, 0, 0, 10.5, 17.9);
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tp.getPoints(16).map(p => new THREE.Vector3(p.x, p.y, 0))), 140, .15, 6), mGold, 0, 0, 2.63, g);
+  const js = new THREE.Shape(); arch(js, 0, 8.6, 5.6, 6.6);
+  mesh(new THREE.ShapeGeometry(js, 10), mGlow, 0, 0, .03, g);
+  mesh(new THREE.PlaneGeometry(12, 1.9), mCal, 0, 19.75, 2.63, g);
+  const hs = 7.8 - rise(4.6), ty = new THREE.Shape(); ty.moveTo(-2.3, hs); arch(ty, 0, hs, 4.6, 7.8 - hs, .8, 'none');
+  mesh(new THREE.ShapeGeometry(ty, 10), mGlow, 0, 0, -.5, g);
+  for (const s of [-1, 1]) {
+    const pv = new THREE.Group(); pv.position.set(s * 2.3, 0, -.5); g.add(pv);
+    mesh(new THREE.BoxGeometry(2.3, hs, .2).translate(-s * 1.15, hs / 2, 0), mWood, 0, 0, 0, pv);
+    doors.push([pv, s]);
+  }
+  for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(1, 15, 30), mMarble, s * 21.5, 7.5, -16, g);
+  mesh(wallGeo(44, 15, 1, [[-9, 3.6, 7], [0, 4.4, 8.4], [9, 3.6, 7]]), [mMarble, mMarble], 0, 0, -31, g);
+  const rs = new THREE.Shape(); rs.moveTo(-22, 1); rs.lineTo(22, 1); rs.lineTo(22, 31); rs.lineTo(-22, 31);
+  const rh = new THREE.Path(); rh.absarc(0, 15.5, 8.4, 0, PI * 2, false); rs.holes.push(rh);
+  mesh(new THREE.ShapeGeometry(rs, 32), mMarble2, 0, 15, 0, g).rotation.x = -PI / 2;
+  mesh(new THREE.BoxGeometry(44.6, 1, .6), mMarble, 0, 15.5, -1, g);
+  mesh(new THREE.BoxGeometry(44.6, 1, .6), mMarble, 0, 15.5, -31, g);
+  for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(.6, 1, 30.6), mMarble, s * 22, 15.5, -16, g);
+  mesh(new THREE.CylinderGeometry(8.4, 8.4, 4.5, 48, 1, true), mMarble2, 0, 17.25, -15.5, g);
+  for (let i = 0; i < 12; i++) {
+    const a = i * PI / 6, w = mesh(new THREE.PlaneGeometry(1.1, 2.3), mGlow, Math.sin(a) * 8.45, 17.3, -15.5 + Math.cos(a) * 8.45, g);
+    w.rotation.y = a;
+  }
+  mesh(new THREE.TorusGeometry(8.45, .2, 8, 64), mGold, 0, 19.5, -15.5, g).rotation.x = PI / 2;
+  mesh(domeGeo(8.9, 14), mMarble, 0, 19.5, -15.5, g);
+  const f = finial(1.1); f.position.set(0, 33.3, -15.5); g.add(f);
+  for (const [x, z] of [[-16, -5], [16, -5], [-16, -26], [16, -26]]) { const c = chhatri(); c.position.set(x, 15, z); g.add(c); }
+  for (const x of [-29, 29]) { const m = minaret(); m.position.set(x, 0, -1); g.add(m); }
+  for (const x of [-8, 8]) { mesh(new THREE.CylinderGeometry(.35, .45, 3, 8), mMarble, x, 23.5, 1.3, g); const f2 = finial(.4); f2.position.set(x, 25, 1.3); g.add(f2); }
+  for (let i = 0; i < 3; i++) mesh(new THREE.BoxGeometry(22, P * (i + 1) / 3, 1), mMarble, 0, -P + P * (i + 1) / 6, 11.5 - i, g);
+  return g;
+}
+const mosque = mosqueGroup(); mosque.position.y = P; scene.add(mosque);
+
+/* threshold: a star drawn in light on dark marble */
+const SC = document.createElement('canvas'); SC.width = SC.height = 1024;
+const sx = SC.getContext('2d'), starT = new THREE.CanvasTexture(SC); starT.colorSpace = THREE.SRGBColorSpace;
+const segs = [], U = 480 / 2.8;
+const poly = (pts, close = true) => { for (let i = 0; i < pts.length - (close ? 0 : 1); i++) segs.push([...pts[i], ...pts[(i + 1) % pts.length]]); };
+const ring = r => poly(Array.from({length: 72}, (_, i) => [Math.cos(i * PI / 36) * r * U, Math.sin(i * PI / 36) * r * U]));
+for (let i = 0; i < 16; i++) { const a = i * PI / 8, b = (i + 6) * PI / 8; segs.push([Math.cos(a) * .95 * U, Math.sin(a) * .95 * U, Math.cos(b) * .95 * U, Math.sin(b) * .95 * U]); }
+ring(1.08); ring(2.62); ring(2.74);
+for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
+  const cx = i * .78, cy = j * .78, d = Math.hypot(cx, cy);
+  if (d < 1.4 || d > 2.2) continue;
+  for (const off of [0, PI / 4]) poly([0, 1, 2, 3].map(k => [(cx + Math.cos(off + k * PI / 2) * .36) * U, (cy + Math.sin(off + k * PI / 2) * .36) * U]));
+}
+segs.sort((a, b) => Math.hypot(a[0] + a[2], a[1] + a[3]) - Math.hypot(b[0] + b[2], b[1] + b[3]));
+let drawn = -1;
+function drawStar(rev) {
+  const n = Math.round(rev * segs.length); if (n === drawn) return; drawn = n;
+  sx.clearRect(0, 0, 1024, 1024); sx.lineCap = 'round'; sx.strokeStyle = '#ffe4a8'; sx.lineWidth = 6; sx.shadowColor = '#ffb347'; sx.shadowBlur = 12;
+  sx.beginPath(); for (let i = 0; i < n; i++) { const s = segs[i]; sx.moveTo(512 + s[0], 512 + s[1]); sx.lineTo(512 + s[2], 512 + s[3]); } sx.stroke();
+  starT.needsUpdate = true;
+}
+drawStar(0);
+mesh(new THREE.CircleGeometry(2.95, 64), std({color: 0x17353d, roughness: .25}), 0, P + .02, 5.8, scene).rotation.x = -PI / 2;
+mesh(new THREE.PlaneGeometry(5.9, 5.9), new THREE.MeshBasicMaterial({map: starT, transparent: true, depthWrite: false, color: new THREE.Color(2, 1.6, 1.1)}), 0, P + .04, 5.8, scene).rotation.x = -PI / 2;
+const thL = [-3.5, 3.5].map(x => { const L = lantern(2.4, 1); L.pivot.position.set(x, P + 9.4, 1.3); scene.add(L.pivot); return L; });
+const thLight = new THREE.PointLight(0xffb060, 0, 14, 1.6); thLight.position.set(0, P + 5.5, 3); scene.add(thLight);
+
+/* ---------- the hall ---------- */
+const hall = new THREE.Group(); hall.position.y = P; scene.add(hall);
+const arcGeo = wallGeo(28, 10, .8, [-10.5, -6.3, -2.1, 2.1, 6.3, 10.5].map(x => [x, 3.3, 7.6]));
+for (const s of [-1, 1]) { const w = mesh(arcGeo, [mMarble, mMarble], s * 7 - .4, 0, -16, hall); w.rotation.y = PI / 2; }
+mesh(domeGeo(8.6, 13.4), std({map: domeT, emissiveMap: domeT, emissive: 0x555555, side: THREE.BackSide, roughness: .5}), 0, 19.5, -15.5, hall);
+const pools = new THREE.MeshBasicMaterial({map: jaaliT, transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false});
+for (const [x, z] of [[-3.6, -6], [3.6, -11], [-3.6, -21], [3.6, -26]]) mesh(new THREE.PlaneGeometry(3, 4.4), pools, x, .03, z, hall).rotation.x = -PI / 2;
+const hallLight = new THREE.PointLight(0xffb070, 0, 18, 1.4); scene.add(hallLight);
+
+/* ---------- the courtyard ---------- */
+const yard = new THREE.Group(); yard.position.y = P; scene.add(yard);
+const yArc = wallGeo(66, 8, 1, Array.from({length: 11}, (_, i) => [-30 + i * 6, 4, 6.6]));
+for (const s of [-1, 1]) {
+  mesh(yArc, [mMarble, mMarble], s * 33 - (s > 0 ? 1 : 0), 0, -66, yard).rotation.y = PI / 2;
+  mesh(new THREE.BoxGeometry(.8, 8.6, 68), mMarble, s * 39.6, 4.3, -66, yard);
+  mesh(new THREE.BoxGeometry(7.4, .5, 68), mMarble, s * 36.2, 8.25, -66, yard);
+}
+mesh(yArc, [mMarble, mMarble], 0, 0, -100, yard);
+mesh(new THREE.BoxGeometry(80, 8.6, .8), mMarble, 0, 4.3, -106.6, yard);
+mesh(new THREE.BoxGeometry(66, .5, 7), mMarble, 0, 8.25, -103.3, yard);
+for (const [x, z] of [[-33, -33], [33, -33], [-33, -99.5], [33, -99.5]]) { const c = chhatri(.9); c.position.set(x, 8.5, z); yard.add(c); }
+mesh(new THREE.CylinderGeometry(4.4, 4.6, .9, 8), mMarble, 0, .45, -52, yard);
+mesh(new THREE.CylinderGeometry(4.05, 4.05, .1, 8), std({color: 0x0b3442, roughness: .06, metalness: .4}), 0, .84, -52, yard);
+mesh(new THREE.CylinderGeometry(.45, .7, 1.8, 8), mMarble, 0, 1.4, -52, yard);
+mesh(new THREE.CylinderGeometry(1.5, .5, .35, 16), mMarble, 0, 2.4, -52, yard);
+mesh(new THREE.CylinderGeometry(.25, .35, .9, 8), mMarble, 0, 3, -52, yard);
+mesh(new THREE.CylinderGeometry(.7, .25, .25, 16), mMarble, 0, 3.5, -52, yard);
+mesh(new THREE.SphereGeometry(.25, 12, 8), mGold, 0, 3.8, -52, yard);
+/* the Nikah canopy */
+const can = new THREE.Group(); can.position.set(0, P, -84); scene.add(can);
+mesh(new THREE.BoxGeometry(15, .7, 9), mMarble, 0, .35, 0, can);
+mesh(wallGeo(15, 10.5, .8, [[0, 10, 8.8, .6]]), [mTile, mMarble], 0, .7, 4, can);
+mesh(new THREE.BoxGeometry(15, 10.5, .5), mTile, 0, 5.95, -4.2, can);
+for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(.8, 10.5, 8), mMarble, s * 7.1, 5.95, 0, can);
+mesh(new THREE.BoxGeometry(15.6, .6, 9.4), mMarble, 0, 11.5, 0, can);
+mesh(domeGeo(3.6, 5), mMarble, 0, 11.8, 0, can);
+{ const f = finial(.8); f.position.y = 16.7; can.add(f); }
+const ctp = new THREE.Path(); arch(ctp, 0, 0, 10.4, 9, .6);
+mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ctp.getPoints(16).map(p => new THREE.Vector3(p.x, p.y + .7, 0))), 120, .12, 6), mGold, 0, 0, 4.84, can);
+const beads = [];
+for (const [sag, n] of [[.7, 34], [1.2, 40], [1.7, 46]]) for (let i = 0; i <= n; i++) { const x = -6.4 + 12.8 * i / n; beads.push([x, 10.9 - sag * (1 - (x / 6.4) ** 2), 4.95, i % 3 === 1]); }
+for (const x of [-6.1, -5.8, 5.8, 6.1]) for (let i = 0; i < 26; i++) beads.push([x, 10.6 - i * .36, 4.95, i % 2 === 0]);
+{
+  const bm = new THREE.InstancedMesh(new THREE.SphereGeometry(.1, 8, 6), std({color: 0xffffff, roughness: .6}), beads.length);
+  const white = new THREE.Color(0xfff6ea), rose = new THREE.Color(0xc92a4c);
+  beads.forEach(([x, y, z, r], i) => { o3.position.set(x, y, z); o3.rotation.set(0, 0, 0); o3.scale.setScalar(r ? 1.25 : 1); o3.updateMatrix(); bm.setMatrixAt(i, o3.matrix); bm.setColorAt(i, r ? rose : white); });
+  can.add(bm);
+}
+const nkL = [-4, -2, 0, 2, 4].map((x, i) => { const L = lantern(1.8 - Math.abs(x) * .15, 1.1, 0); L.pivot.position.set(x, 9.2, 4.4); can.add(L.pivot); return L; });
+const nkLight = [-3, 3].map(x => { const l = new THREE.PointLight(0xffa850, 0, 13, 1.5); l.position.set(x, P + 6.5, -80); scene.add(l); return l; });
+/* the venue diorama */
+const dio = new THREE.Group(); dio.position.set(-16, P, -66); scene.add(dio);
+mesh(new THREE.CylinderGeometry(3, 3.3, 1.1, 48), mGold, 0, .55, 0, dio);
+mesh(new THREE.CylinderGeometry(2.95, 2.95, .08, 48), std({color: 0x3c6a45, roughness: .9}), 0, 1.14, 0, dio);
+const turn = new THREE.Group(); turn.position.y = 1.18; dio.add(turn);
+{
+  const mini = mosque.clone(); mini.scale.setScalar(.07); mini.position.set(0, .1, .68); turn.add(mini);
+  mesh(new THREE.BoxGeometry(4.6, .1, 3.3), mSand, 0, .05, -.1, turn);
+  mesh(new THREE.BoxGeometry(.6, .03, .9), std({color: 0x6fa6c0, roughness: .05, metalness: .3}), 0, .02, 2.1, turn);
+}
+/* fixed lanterns: hall, chandelier, arcades */
+const fixed = [];
+for (const z of [-4, -8, -23, -27]) fixed.push([0, P + 8.6, z]);
+for (let i = 0; i < 12; i++) fixed.push([Math.cos(i * PI / 6) * 3.2, P + 10, -15.5 + Math.sin(i * PI / 6) * 3.2]);
+fixed.push([0, P + 9.2, -15.5]);
+for (let i = 0; i < 11; i++) { const s = -30 + i * 6; fixed.push([-32.5, P + 5.2, -66 - s], [32.5, P + 5.2, -66 - s], [s, P + 5.2, -99.5]); }
+const fixMat = new THREE.MeshBasicMaterial({map: lanternT, color: WARM.clone()});
+{
+  const fm = new THREE.InstancedMesh(lanternGeo, fixMat, fixed.length);
+  fixed.forEach(([x, y, z], i) => { o3.position.set(x, y, z); o3.rotation.set(0, 0, 0); o3.scale.setScalar(.8); o3.updateMatrix(); fm.setMatrixAt(i, o3.matrix); });
+  scene.add(fm);
+}
+/* finale lanterns */
+const finN = small ? 260 : 440, fin = [];
+const first = new THREE.Vector3(0, P, -42);
+while (fin.length < finN) {
+  const x = (R() - .5) * 60, z = -36 - R() * 60;
+  if (Math.hypot(x, z + 52) < 5.4 || (Math.abs(x) < 8.5 && z < -78) || Math.hypot(x + 16, z + 66) < 3.6) continue;
+  fin.push({x, z, d: Math.hypot(x - first.x, z - first.z), sp: 1 + R() * 1.4, ph: R() * 7, s: .5 + R() * .25});
+}
+const finMesh = new THREE.InstancedMesh(lanternGeo, new THREE.MeshBasicMaterial({map: lanternT}), finN);
+finMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); finMesh.frustumCulled = false; finMesh.visible = false; scene.add(finMesh);
+const fc = new THREE.Color();
+fin.forEach((L, i) => finMesh.setColorAt(i, DIM));
+/* dua lanterns float on the fountain */
+const duaL = [];
+const fLight = new THREE.PointLight(0xffb060, 0, 16, 1.5); fLight.position.set(0, P + 2.6, -52); scene.add(fLight);
+function spawnDua() {
+  const L = lantern(0, .55, 1), a = R() * PI * 2;
+  L.ang = a; L.r = 1.7 + R() * 1.9; L.t0 = performance.now() / 1000; L.up = 0;
+  scene.add(L.pivot); duaL.push(L);
+  if (duaL.filter(d => !d.up).length > 14) duaL.find(d => !d.up).up = L.t0;
+}
+
+/* ---------- lights, post ---------- */
+const hemi = new THREE.HemisphereLight(0xffffff, 0x5a4a3a, .6); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2); scene.add(sun);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: small ? 0 : 4}));
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .7, .5, 1.05); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- time of day along the journey ---------- */
+const TOD = [
+  // t,  sky top,  horizon,  fog,      sun,     sunI, hemi, env, stars, night, sun direction
+  [0,    '#03071c','#1a2160','#111944','#9fb3ff', .3,  .35, .25, 1,   1,    [-.25, .4, -.88]],
+  [.7,   '#101a4a','#5d4680','#3a3466','#ffb0a0', .4,  .4,  .3,  .6,  .9,   [-.6, .1, .5]],
+  [1.0,  '#2c4b8e','#f3b08a','#e5b39c','#ffb47c', 2.6, .5,  .35,  0,   .5,   [-.6, .18, .55]],
+  [1.9,  '#2563b5','#a6caee','#b5cfe6','#fff3e0', 3.0, .5,  .4,  0,   .25,  [-.75, .55, .35]],
+  [4.75, '#2563b5','#a6caee','#b5cfe6','#fff3e0', 3.0, .5,  .4,  0,   .25,  [-.75, .55, .35]],
+  [5.15, '#3a4f97','#ffa25a','#d48a66','#ff9a50', 2.2, .45, .3,  .1,  .7,   [.45, .2, -.7]],
+  [5.75, '#18205a','#c86560','#4d3352','#ff7a50', .6,  .35, .25, .5,  .9,   [.5, .08, -.7]],
+  [6.25, '#050820','#1a1f52','#0e1336','#9fb3ff', .28, .2,  .12, 1,   1,    [-.25, .4, -.88]],
+  [99,   '#050820','#1a1f52','#0e1336','#9fb3ff', .28, .2,  .12, 1,   1,    [-.25, .4, -.88]]
+].map(r => ({t: r[0], top: new THREE.Color(r[1]), hor: new THREE.Color(r[2]), fog: new THREE.Color(r[3]), sunC: new THREE.Color(r[4]),
+  sunI: r[5], hemi: r[6], env: r[7], star: r[8], night: r[9], dir: V3(r[10]).normalize()}));
+const E = {top: new THREE.Color(), hor: new THREE.Color(), fog: new THREE.Color(), sunC: new THREE.Color(), dir: new THREE.Vector3()};
+function tod(g) {
+  let k = 0; while (k < TOD.length - 2 && g >= TOD[k + 1].t) k++;
+  const a = TOD[k], b = TOD[k + 1], f = sm(a.t, b.t, g);
+  for (const n of ['top', 'hor', 'fog', 'sunC']) E[n].lerpColors(a[n], b[n], f);
+  E.dir.lerpVectors(a.dir, b.dir, f).normalize();
+  for (const n of ['sunI', 'hemi', 'env', 'star', 'night']) E[n] = a[n] + (b[n] - a[n]) * f;
+}
+
+/* ---------- the camera path ---------- */
+const KEYS = [
+  [0,    [0, 150, 120],   [0, 192, -60]],
+  [.55,  [0, 142, 112],   [-6, 182, -60]],
+  [1.0,  [0, 10, 100],    [0, 19, 0]],
+  [1.55, [0, 7, 74],      [0, 17, 0]],
+  [2.0,  [0, 20, 46],     [0, 28, -15]],
+  [2.5,  [0, 40, 32],     [0, 38, -15]],
+  [2.92, [0, 9, 24],      [0, 5, 2]],
+  [3.05, [0, 8.2, 14.5],  [0, 1.6, 5.8]],
+  [3.4,  [0, 6.8, 13.2],  [0, 2.2, 5]],
+  [3.7,  [0, 4.3, 9.5],   [0, 4.4, 0]],
+  [4.0,  [0, 3.4, .5],    [0, 3.6, -10]],
+  [4.5,  [0, 3.4, -11],   [0, 12, -16]],
+  [4.95, [0, 3.4, -27],   [0, 3.6, -45]],
+  [5.15, [0, 8.6, -39],   [0, 5, -80]],
+  [5.6,  [0, 5.4, -66],   [0, 7.2, -83]],
+  [6.05, [-9, 5.6, -60],  [-16, 2.9, -66], 2.4],
+  [6.6,  [-10.5, 5.1, -59.5], [-16, 2.9, -66], 2.4],
+  [7.05, [6, 3.2, -60],   [20, 4.8, -66]],
+  [7.6,  [9, 3.2, -62],   [22, 4.8, -66]],
+  [8.05, [0, 6.5, -35],   [0, 1.8, -52], -6],
+  [8.6,  [0, 6, -37.5],   [0, 1.8, -52], -6],
+  [9.05, [0, 10, -36],    [0, 3, -70]],
+  [9.6,  [0, 22, -40],    [0, 17, -82]],
+  [10,   [0, 28, -44],    [0, 34, -90]]
+].map(([t, p, l, sh = 0]) => [t, V3(p), V3(l), sh]);
+let wantSh = 0;
+const want = new THREE.Vector3(), wantL = new THREE.Vector3(), look = new THREE.Vector3(0, 192, -60);
+function pose(g) {
+  let k = 0; while (k < KEYS.length - 2 && g > KEYS[k + 1][0]) k++;
+  const [t0, p0, l0] = KEYS[k], [t1, p1, l1] = KEYS[k + 1], f = sm(t0, t1, g);
+  want.lerpVectors(p0, p1, f); wantL.lerpVectors(l0, l1, f); wantSh = KEYS[k][3] + (KEYS[k + 1][3] - KEYS[k][3]) * f;
+}
+
+/* ---------- pointer ---------- */
+const ptr = {x: -999, y: -999, nx: 0, ny: 0, dx: 0, dy: 0, dist: 0, tap: null, mouse: false};
+const blocked = e => e.target.closest?.('.panel,button,a,input,textarea,label,summary,.top,.rail');
+addEventListener('pointermove', e => {
+  if (ptr.x > -999) { ptr.dx += e.clientX - ptr.x; ptr.dy += e.clientY - ptr.y; }
+  ptr.x = e.clientX; ptr.y = e.clientY; ptr.nx = e.clientX / innerWidth * 2 - 1; ptr.ny = 1 - e.clientY / innerHeight * 2;
+  ptr.mouse = e.pointerType === 'mouse';
+  if (!blocked(e)) ptr.dist += Math.hypot(e.movementX || 0, e.movementY || 0);
+}, {passive: true});
+addEventListener('pointerdown', e => { ptr.x = e.clientX; ptr.y = e.clientY; if (!blocked(e)) ptr.tap = [e.clientX, e.clientY]; }, {passive: true});
+const tv = new THREE.Vector3();
+const scr = o => { o.getWorldPosition(tv).project(cam); return [(tv.x + 1) * innerWidth / 2, (1 - tv.y) * innerHeight / 2, tv.z]; };
+const near = (o, x, y, r) => { const [a, b, z] = scr(o); return z < 1 && Math.hypot(a - x, b - y) < r; };
+
+/* ---------- size ---------- */
+function size() {
+  const w = innerWidth, h = innerHeight, a = w / h;
+  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+  composer.setPixelRatio(dpr); composer.setSize(w, h);
+  water.getRenderTarget().setSize(Math.round(w * dpr * .5), Math.round(h * dpr * .5));
+  cam.aspect = a; cam.fov = a < 1 ? 50 + (1 - a) * 37 : 50; cam.updateProjectionMatrix();
+}
+size(); addEventListener('resize', size);
+
+/* ---------- frame loop ---------- */
+const clock = new THREE.Clock(), snap = location.search.includes('at=');
+let started = false, ft = 0, fn = 0;
+pose(S.g); cam.position.copy(want); look.copy(wantL);
+renderer.compile(scene, cam);
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .1), t = clock.elapsedTime, g = S.g, now = performance.now() / 1000;
+  const slow = S.reduced ? .35 : 1;
+  tod(g);
+  skyU.top.value.copy(E.top); skyU.hor.value.copy(E.hor); skyU.bot.value.copy(E.fog); skyU.sunC.value.copy(E.sunC); skyU.sunD.value.copy(E.dir); skyU.night.value = E.night;
+  scene.fog.color.copy(E.fog); starMat.opacity = E.star; moonMat.opacity = E.star; haloMat.opacity = .16 * E.star;
+  cloudMat.color.copy(E.hor).lerp(new THREE.Color(1, 1, 1), .45).multiplyScalar(1 - .78 * E.night);
+  sun.color.copy(E.sunC); sun.intensity = E.sunI; sun.position.copy(E.dir).multiplyScalar(100);
+  hemi.color.copy(E.top).lerp(E.hor, .5); hemi.intensity = E.hemi; scene.environmentIntensity = E.env;
+  bloom.strength = .5 + .35 * E.night;
+  const lampK = .3 + .7 * E.night;
+  skyMesh.material.color.copy(WARM).multiplyScalar(lampK); fixMat.color.copy(WARM).multiplyScalar(.45 + .55 * E.night);
+
+  pose(g);
+  if (g < .6 && !S.reduced) want.x += Math.sin(t * .25) * 2;
+  if (cam.aspect > 1.1 && wantSh) { tv.subVectors(wantL, want).cross(Y).normalize(); wantL.addScaledVector(tv, wantSh); }
+  const k = snap ? 1 : 1 - Math.exp(-dt * (S.reduced ? 12 : 3.2));
+  cam.position.lerp(want, k); look.lerp(wantL, k); cam.lookAt(look);
+  skyG.position.copy(cam.position);
+
+  for (let i = 0; i < skyN; i++) {
+    const L = skyL[i], y = 40 + ((L.y - 40 + t * L.sp * slow) % 300);
+    o3.position.set(L.x + Math.sin(t * .3 + L.ph) * 3, y, L.z); o3.rotation.set(0, t * .2 + L.ph, Math.sin(t * .7 + L.ph) * .08); o3.scale.setScalar(L.s);
+    o3.updateMatrix(); skyMesh.setMatrixAt(i, o3.matrix);
+  }
+  skyMesh.instanceMatrix.needsUpdate = true;
+
+  /* threshold: trace the star, brush the lanterns, open the doors */
+  if (g > 2.85 && g < 3.95) {
+    if (ptr.dist) S.trace = Math.min(1, S.trace + ptr.dist / 2600);
+    if (ptr.tap) S.trace = Math.min(1, S.trace + .12);
+    for (const L of thL) {
+      if (near(L.body, ptr.x, ptr.y, 90) && (ptr.dx || ptr.dy)) { L.v[1] -= ptr.dx * .006; L.v[0] += ptr.dy * .006; }
+      if (ptr.tap && near(L.body, ptr.tap[0], ptr.tap[1], 90)) L.v[1] += .9;
+    }
+  }
+  drawStar(Math.max(sm(2.95, 3.4, g), S.trace));
+  const open = sm(3.42, 3.82, g) * 1.75;
+  for (const [pv, s] of doors) pv.rotation.y = -s * open;
+  thL.forEach(L => swing(L, dt));
+  thLight.intensity = 7 * sm(2.7, 3.1, g) * (1 - sm(3.9, 4.2, g));
+
+  /* hall: a warm light follows the pointer */
+  const inHall = g > 3.85 && g < 5.05;
+  hallLight.intensity = inHall ? 60 : 0;
+  if (inHall) hallLight.position.copy(tv.set(ptr.nx, ptr.ny, .5).unproject(cam).sub(cam.position).normalize().multiplyScalar(6).add(cam.position));
+
+  /* the Nikah lanterns */
+  let litSum = 0;
+  nkL.forEach((L, i) => {
+    if (g > 4.9 && g < 6) {
+      if (ptr.tap && near(L.body, ptr.tap[0], ptr.tap[1], 70)) { S.light(i); L.v[1] += .5; }
+      if (ptr.mouse && ptr.dist && near(L.body, ptr.x, ptr.y, 40)) S.light(i);
+    }
+    L.lit += ((S.lit[i] ? 1 : 0) - L.lit) * Math.min(1, dt * 2.5); litSum += L.lit;
+    L.mt.color.copy(DIM).lerp(WARM, L.lit);
+    L.v[1] += Math.sin(t * .8 + i) * .002 * slow; swing(L, dt);
+  });
+  nkLight.forEach(l => l.intensity = litSum * 3 * (1 - sm(6, 6.4, g)));
+
+  /* venue model */
+  turn.rotation.y += (S.rot + t * .12 * slow - turn.rotation.y) * Math.min(1, dt * 5);
+
+  /* duas */
+  while (S.duas.length) { S.duas.shift(); spawnDua(); }
+  for (let i = duaL.length - 1; i >= 0; i--) {
+    const L = duaL[i], age = now - L.t0; L.ang += dt * .12 * slow;
+    const up = L.up ? (now - L.up) * 1.4 : 0;
+    L.pivot.position.set(Math.cos(L.ang) * L.r, P + 1.62 + Math.sin(t * 1.5 + L.r * 3) * .04 + up * up * .3, -52 + Math.sin(L.ang) * L.r);
+    L.pivot.scale.setScalar(Math.min(1, age * 1.5));
+    if (up > 18) { scene.remove(L.pivot); duaL.splice(i, 1); }
+  }
+
+  fLight.intensity = E.night * sm(7.6, 8, g) * Math.min(16, 5 + duaL.length * 1.5);
+
+  /* finale: a wave of lanterns from the first one, then they rise */
+  finMesh.visible = g > 8.7;
+  if (finMesh.visible) {
+    const wt = S.wave ? Math.max(now - S.wave, g > 9 ? (S.p - .3) * 30 : 0) : -1;
+    let all = !!S.wave;
+    for (let i = 0; i < finN; i++) {
+      const L = fin[i], lt = L.d / 9, on = wt >= lt;
+      if (!on) all = false;
+      const r = on ? Math.max(0, wt - lt - 2.5) : 0;
+      o3.position.set(L.x + Math.sin(t * .5 + L.ph) * Math.min(r, 1) * .8, P + .45 + r * L.sp * slow + r * r * .02, L.z);
+      o3.rotation.set(0, L.ph + t * .1, 0); o3.scale.setScalar(o3.position.y > 400 ? 0 : L.s);
+      o3.updateMatrix(); finMesh.setMatrixAt(i, o3.matrix);
+      finMesh.setColorAt(i, fc.copy(DIM).lerp(WARM, on ? Math.min(1, (wt - lt) * 2) * .72 : 0));
+    }
+    finMesh.instanceMatrix.needsUpdate = true; finMesh.instanceColor.needsUpdate = true;
+    if (all) S.done = true;
+  }
+
+  ptr.tap = null; ptr.dist = 0; ptr.dx = ptr.dy = 0;
+  composer.render(dt);
+  if (!started) { started = true; requestAnimationFrame(() => document.documentElement.classList.add('ready')); }
+  ft += dt; fn++;
+  if (fn === 90) {
+    const ms = ft / fn * 1000;
+    if (ms > 28 && dpr > .75) { dpr = Math.max(.75, dpr - .25); size(); }
+    else if (ms < 14 && dpr < maxDpr) { dpr = Math.min(maxDpr, dpr + .25); size(); }
+    ft = fn = 0;
+  }
+});
+}
+</script>
+</body>
+</html>
