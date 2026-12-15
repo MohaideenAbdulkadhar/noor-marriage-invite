@@ -81,6 +81,14 @@ button,input,textarea{font:inherit;color:inherit}
 .sep{width:min(230px,62%);height:18px;color:var(--gold);overflow:visible}
 .scrollcue{position:absolute;bottom:clamp(14px,2.6svh,26px);left:0;right:0;width:max-content;margin:0 auto;display:grid;justify-items:center;gap:4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .scrollcue::after{content:"";width:1px;height:22px;background:linear-gradient(var(--gold),transparent)}
+@media(max-height:700px){.scrollcue{display:none}.card{padding-bottom:28px}}
+@media(orientation:landscape) and (max-height:520px){
+  .frame{width:min(94vw,760px)}
+  .arch,.lamp,.fin,.hero .tr,.hero .sep{display:none}
+  .card{padding:6px 18px;gap:2px;border-radius:24px;background:radial-gradient(closest-side,rgba(5,8,32,.6),rgba(5,8,32,.3) 65%,transparent)}
+  .hero .bis{font-size:26px}
+  .hero .names{flex-direction:row;font-size:min(12vh,48px);column-gap:.25em}
+}
 .ready .hero .o,.ready .hero .i{animation:draw 2.6s .2s cubic-bezier(.6,0,.3,1) both}
 .ready .hero .pt{animation:rise 2s 1.2s both}
 .arch.drawn path{animation:none!important}
@@ -249,7 +257,7 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
         <h1 class="names"><span class="g" data-c="groom" style="--d:3.1s">Noor Imran</span><span class="amp" style="--d:3.5s">&amp;</span><span class="b" data-c="bride" style="--d:3.8s">Samreen</span></h1>
         <svg class="sep" style="--d:4.2s" viewBox="0 0 240 20" aria-hidden="true"><path d="M0 10H100M140 10H240" stroke="currentColor" stroke-width=".9" stroke-opacity=".75"/><circle cx="104" cy="10" r="1.6" fill="currentColor"/><circle cx="136" cy="10" r="1.6" fill="currentColor"/><rect x="114" y="4" width="12" height="12" fill="currentColor"/><rect x="114" y="4" width="12" height="12" fill="currentColor" transform="rotate(45 120 10)"/></svg>
         <p class="date" data-c="dateLine" style="--d:4.4s"></p>
-        <p class="hij" data-c="hijri" style="--d:4.6s"></p>
+        <p class="hij" data-c="hijriLine" style="--d:4.6s"></p>
         <button class="cue" data-go="masjid" style="--d:4.9s">Enter the invitation</button>
       </div>
       <p class="scrollcue" aria-hidden="true">Scroll</p>
@@ -422,7 +430,7 @@ try {
   const p = {}; h.formatToParts(st).forEach(x => p[x.type] = x.value);
   if (h.resolvedOptions().calendar.startsWith('islamic')) hijri = `${p.day} ${p.month} ${p.year} AH`;
 } catch {}
-const D = {...CONFIG, weekday, dateLong, time, hijri,
+const D = {...CONFIG, weekday, dateLong, time, hijri, hijriLine: hijri && hijri + ' (approx.)',
   dateLine: [`${weekday}, ${dateLong}`, CONFIG.city].filter(Boolean).join(' · ')};
 $$('[data-c]').forEach(e => { e.textContent = D[e.dataset.c] ?? ''; if (!e.textContent && e.matches('p')) e.hidden = true; });
 const place = [CONFIG.venue, CONFIG.address].filter(Boolean).join(', ');
