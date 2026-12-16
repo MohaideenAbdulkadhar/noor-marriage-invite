@@ -12,6 +12,7 @@
 :root{color-scheme:dark;--ink:#fbf3e4;--soft:#e9dcc3;--gold:#e6c47c;--gold2:#b98a3c;--teal:#0c3b3a;--panel:rgba(7,22,26,.86);--rose:#f2b3bf;--line:rgba(230,196,124,.45)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:#081226 linear-gradient(#0b1434,#2a2350 30%,#12302f 60%,#060b18);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
 #gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;touch-action:pan-y}
@@ -180,7 +181,7 @@ button,input,textarea{font:inherit;color:inherit}
 @media(min-width:901px){#venue.flow{justify-items:end;padding-right:6vw}#duas.flow{justify-items:start;padding-left:6vw}#duas .panel{width:min(560px,100%)}}
 #venue .panel{width:min(480px,100%)}
 @media(max-width:900px){#venue.flow{padding-top:70vh}}
-@media(max-aspect-ratio:4/5){#venue .panel,#duas .panel{position:sticky;top:max(12px,calc(100svh - var(--ph,55vh) - 12px))}#venue h2,#duas h2{font-size:38px}#duas .lead{display:none}#duas textarea{min-height:72px}#duas .mine{max-height:100px;overflow:auto;margin-top:14px}}
+@media(max-aspect-ratio:4/5){#venue .panel,#duas .panel{position:sticky;top:max(12px,calc(100svh - var(--ph,55vh) - 12px))}#venue h2,#duas h2{font-size:38px}#duas .lead,#duas .orn{display:none}#duas .panel{padding:18px 20px}#duas label{position:absolute;opacity:0;pointer-events:none}#duas textarea{min-height:72px;margin-top:10px}#duas .status{margin-top:10px;font-size:15px}}
 .vname{font:600 clamp(30px,4vw,40px) "Cormorant Garamond",serif;text-align:center}
 .addr{text-align:center;color:var(--soft);margin:6px 0 20px}
 .rot{display:flex;justify-content:center;gap:10px;margin-top:16px}
@@ -213,8 +214,19 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
 .sealed .sent{display:block}
 
 /* duas */
-.mine{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
-.mine li{border-left:2px solid var(--gold);padding:6px 12px;background:rgba(255,248,234,.05);border-radius:0 8px 8px 0;font:italic 500 19px "Cormorant Garamond",serif}
+#duas{pointer-events:none}#duas .panel{pointer-events:auto} /* taps reach the lanterns behind this chapter */
+#tags{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;overflow:clip;pointer-events:none}
+.tag{position:absolute;top:0;left:0;padding:46px 4px 6px;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:pan-y;visibility:hidden}
+.tag.back{padding:6px 4px 46px}
+#dname{text-align:start}
+.tag span{display:block;max-width:clamp(84px,9vw,130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:10px;background:rgba(6,10,24,.72);border:1px solid var(--line);color:#ffe9bd;font-size:13px;line-height:1.5}
+.reader{width:min(560px,calc(100vw - 28px));max-height:82svh;margin:auto;padding:26px 22px 20px;border:1px solid var(--gold2);border-radius:22px;background:#0d2226;color:var(--ink);overscroll-behavior:contain;text-align:center}
+.reader::backdrop{background:rgba(4,7,18,.7)}
+.reader h2{font-size:32px}
+.duas{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.duas li{padding:14px 16px;border-radius:14px;background:rgba(255,248,234,.06);border:1px solid var(--line);overflow-wrap:anywhere}
+.duas p{font:italic 500 22px/1.4 "Cormorant Garamond",serif}
+.duas b{display:block;margin-top:6px;font-weight:500;color:var(--gold)}
 
 /* finale */
 #finale .stage{align-content:center}
@@ -228,6 +240,7 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div id="tags" hidden></div>
 
 <div class="loader" role="status"><div class="moon"></div><p>Preparing your invitation…</p></div>
 
@@ -373,11 +386,13 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
   <form class="panel" id="duaForm">
     <h2>Send Your Duas</h2>
     <span class="orn"></span>
-    <p class="lead">Write a dua for the couple. It will float on the fountain as a lantern, and you can send it to them.</p>
+    <p class="lead">Write a dua for the couple. It floats on the fountain as a lantern with your name on it. Tap any lantern to read its dua.</p>
+    <label for="dname">Your name</label>
+    <input class="field" id="dname" maxlength="40" autocomplete="name" placeholder="Your name">
     <label for="dua">Your dua</label>
-    <textarea class="field" id="dua" maxlength="240" placeholder="May Allah bless you both…"></textarea>
-    <div class="btns" style="margin-top:14px"><button class="btn" type="submit">Release a lantern</button><a class="btn ghost" id="duaWa" target="_blank" rel="noopener" hidden>Send it to the couple</a></div>
-    <ul class="mine" id="mine"></ul>
+    <textarea class="field" id="dua" maxlength="240" placeholder="Your dua: May Allah bless you both…"></textarea>
+    <p class="status" id="dstatus" aria-live="polite"></p>
+    <div class="btns" style="margin-top:12px"><button class="btn" type="submit" id="duaSend">Release a lantern</button><a class="btn ghost" id="duaWa" target="_blank" rel="noopener" hidden>Send it to the couple</a><button class="btn ghost" type="button" id="duaAll" hidden></button></div>
   </form>
 </section>
 
@@ -394,6 +409,11 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
   </div>
 </section>
 </main>
+<dialog class="reader" id="reader" aria-labelledby="readT">
+  <h2 id="readT"></h2>
+  <ul class="duas" id="readL"></ul>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
 <p class="foot">Made with love for the Nikah of <span data-c="groom"></span> and <span data-c="bride"></span>.</p>
 
 <script>setTimeout(()=>document.documentElement.classList.add('ready'),7000)</script>
@@ -490,7 +510,7 @@ function tick() {
   const last = i === B.length - 1;
   const p = Math.min(1, Math.max(0, (y - B[i][0]) / (last ? Math.max(1, B[i][1] - innerHeight) : B[i][1])));
   S.g = i + p; S.p = p;
-  if (i !== cur) { cur = i; dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); }
+  if (i !== cur) { cur = i; if (secs[i].id === 'duas') S.duasIn(); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); }
   const pl = k => Math.min(1, Math.max(0, (y - B[k][0]) / B[k][1]));
   const x = +sm(.08, .46, pl(0)).toFixed(3);
   if (x !== lastX) { lastX = x; frame.style.setProperty('--x', x); frame.classList.toggle('off', x >= 1); }
@@ -574,7 +594,7 @@ function sealIt() {
 }
 let raf = 0;
 seal.addEventListener('pointerdown', e => {
-  if (!rname.value.trim()) { e.preventDefault(); sealIt(); return; }
+  if (!rname.value.trim()) return; // asked for on a tap (below), so a finger scrolling past is never pulled back up to the name
   seal.setPointerCapture(e.pointerId);
   const t0 = performance.now(); cancelAnimationFrame(raf);
   const step = () => { const x = Math.min(1, (performance.now() - t0) / 900); setH(x); if (x < 1) raf = requestAnimationFrame(step); else { raf = 0; sealIt(); } };
@@ -583,24 +603,45 @@ seal.addEventListener('pointerdown', e => {
 const stopHold = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; setH(0); status.textContent = 'Keep holding the seal until the gold ring closes.'; } };
 seal.addEventListener('pointerup', stopHold); seal.addEventListener('pointercancel', stopHold);
 seal.addEventListener('contextmenu', e => e.preventDefault());
-seal.addEventListener('click', e => { if (e.detail > 0) e.preventDefault(); });
+seal.addEventListener('click', e => { if (e.detail > 0) { e.preventDefault(); if (!rname.value.trim()) sealIt(); } });
 form.addEventListener('submit', e => { e.preventDefault(); sealIt(); });
 
-/* duas */
-const KEY = 'nikah-duas', list = $('#mine'), dua = $('#dua');
-let mine = [];
-try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
-const render = () => list.replaceChildren(...mine.map(t => Object.assign(document.createElement('li'), {textContent: t})));
-render(); S.duas.push(...mine.slice().reverse());
-$('#duaForm').addEventListener('submit', e => {
+/* duas: kept online by /api/duas for every guest to read. If that is unreachable they stay on this phone */
+const KEY = 'nikah-duas', dua = $('#dua'), dname = $('#dname'), dstat = $('#dstatus'), duaAll = $('#duaAll'), duaWa = $('#duaWa'), reader = $('#reader');
+let local = [], online = [], sent = [];
+try { local = (JSON.parse(localStorage.getItem(KEY)) || []).map(d => typeof d === 'string' ? {name: '', text: d} : d); } catch {}
+const syncDuas = () => {
+  S.duas = [...local, ...sent.filter(a => !online.some(b => b.id === a.id)), ...online];
+  duaAll.hidden = !S.duas.length; duaAll.textContent = `Read all duas (${S.duas.length})`;
+};
+const loadDuas = () => fetch('/api/duas').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { online = d; syncDuas(); dstat.textContent ||= 'Every guest will be able to read it.'; }).catch(() => {});
+// guests' words always go in as text, never as HTML
+S.read = (items, title = `A dua for ${CONFIG.groom} & ${CONFIG.bride}`) => {
+  $('#readT').textContent = title;
+  $('#readL').replaceChildren(...items.map(d => { const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b'); p.textContent = d.text; p.dir = b.dir = 'auto'; b.textContent = d.name || 'A guest'; li.append(p, b); return li; }));
+  reader.showModal(); reader.scrollTop = 0;
+};
+reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
+duaAll.addEventListener('click', () => S.read(S.duas, `Duas for ${CONFIG.groom} & ${CONFIG.bride}`));
+S.duasIn = () => { dname.value ||= rname.value; loadDuas(); };
+syncDuas(); loadDuas();
+$('#duaForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const t = dua.value.trim();
-  if (!t) { dua.focus(); return; }
-  mine = [t, ...mine].slice(0, 12);
-  try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {}
-  render(); S.duas.push(t);
-  const a = $('#duaWa'); a.href = wa(`A dua for ${CONFIG.groom} & ${CONFIG.bride}:\n${t}`); a.hidden = false;
-  dua.value = '';
+  const name = dname.value.trim(), text = dua.value.trim(), btn = $('#duaSend');
+  if (!name || !text) { dstat.textContent = name ? 'Please write your dua first.' : 'Please write your name first.'; (name ? dua : dname).focus(); return; }
+  btn.disabled = true;
+  let d = {name, text};
+  try {
+    const r = await fetch('/api/duas', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d)});
+    if (!r.ok) throw 0;
+    sent.unshift(d = await r.json()); duaWa.hidden = true;
+    dstat.textContent = `JazakAllahu khairan, ${d.name}. Your lantern is on the fountain.`;
+  } catch {
+    local = [d, ...local].slice(0, 12); try { localStorage.setItem(KEY, JSON.stringify(local)); } catch {}
+    duaWa.href = wa(`A dua for ${CONFIG.groom} & ${CONFIG.bride}:\n${text}\n${name}`); duaWa.hidden = false;
+    dstat.textContent = 'Your lantern is floating on this phone only. Tap below to send your dua to the couple.';
+  }
+  S.fresh = d; syncDuas(); dua.value = ''; btn.disabled = false;
 });
 
 /* test hook: ?at=5.3 jumps to that point of the journey */
@@ -1218,14 +1259,44 @@ const finMesh = new THREE.InstancedMesh(lanternGeo, new THREE.MeshBasicMaterial(
 finMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); finMesh.frustumCulled = false; finMesh.visible = false; scene.add(finMesh);
 const fc = new THREE.Color();
 fin.forEach((L, i) => finMesh.setColorAt(i, DIM));
-/* dua lanterns float on the fountain */
-const duaL = [];
+/* dua lanterns on the fountain, each with its guest's name. All share one draw call; the names are ordinary buttons laid over them */
+const duaN = small ? 8 : 10, tags = document.getElementById('tags');
+const duaMesh = new THREE.InstancedMesh(lanternGeo, new THREE.MeshBasicMaterial({map: lanternT, color: WARM.clone()}), duaN);
+duaMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); duaMesh.frustumCulled = false; scene.add(duaMesh);
 const fLight = new THREE.PointLight(0xffb060, 0, 16, 1.5); fLight.position.set(0, P + 2.6, -52); scene.add(fLight);
-function spawnDua() {
-  const L = lantern(0, .55, 1), a = R() * PI * 2;
-  L.ang = a; L.r = 1.7 + R() * 1.9; L.t0 = performance.now() / 1000; L.up = 0;
-  scene.add(L.pivot); duaL.push(L);
-  if (duaL.filter(d => !d.up).length > 14) duaL.find(d => !d.up).up = L.t0;
+const duaL = Array.from({length: duaN}, (_, i) => {
+  const b = document.createElement('button'), n = document.createElement('span'), a = (i + .5) / duaN * PI * 2, L = {it: null, t0: 0, up: 0, a, r: 3.4, b, n, on: false, back: Math.sin(a) < 0};
+  b.type = 'button'; b.className = L.back ? 'tag back' : 'tag'; b.append(n); tags.append(b); // far lanterns carry the name above, near ones below, so names don't collide
+  b.addEventListener('click', () => L.it && S.read([L.it]));
+  return L;
+});
+let duaNext = 0, duaTurn = 0;
+const hang = (L, it, t0) => { L.it = it; L.t0 = t0; L.up = 0; L.n.textContent = it.name || 'A guest'; L.b.setAttribute('aria-label', `Read the dua from ${it.name || 'a guest'}`); };
+const sameDua = (a, b) => a === b || (a.id ? a.id === b.id : a.text === b.text && a.name === b.name);
+function floatDuas(g, t, now, slow) {
+  const seen = duaMesh.visible = g > 7.3 && g < 9.6;
+  const names = g > 7.75 && g < 8.95; if (tags.hidden === names) tags.hidden = !names;
+  if (!seen) return;
+  const list = S.duas;
+  if (S.fresh) { // a new dua takes a free place, or the place of the lantern that has been there longest
+    hang(duaL.find(L => !L.it) || duaL.reduce((a, b) => b.t0 < a.t0 ? b : a), S.fresh, now); S.fresh = null; duaTurn = now;
+  }
+  let wait = 0;
+  for (const L of duaL) if (!L.it) for (let k = 0; k < list.length; k++) {
+    const it = list[duaNext++ % list.length];
+    if (!duaL.some(o => o.it && sameDua(o.it, it))) { hang(L, it, now + .12 * wait++); break; }
+  }
+  // more duas than places: every few seconds one rises away and the next takes its place, so each gets its turn
+  if (list.length > duaN && now - duaTurn > 6) { duaTurn = now; const L = duaL.filter(o => o.it && !o.up).reduce((a, b) => b.t0 < a.t0 ? b : a); L.up = now; }
+  duaL.forEach((L, i) => {
+    const up = L.up ? now - L.up : 0, a = L.a + Math.sin(t * .25 * slow + i) * .07;
+    if (up > 5) L.it = null;
+    o3.position.set(Math.cos(a) * L.r, P + 1.3 + Math.sin(t * 1.5 + i) * .04 + up * up * .5, -52 + Math.sin(a) * L.r);
+    o3.rotation.set(0, a, 0); o3.scale.setScalar(L.it ? .55 * Math.min(1, Math.max(0, (now - L.t0) * 1.5)) : 0); o3.updateMatrix(); duaMesh.setMatrixAt(i, o3.matrix);
+    const on = names && !!L.it && !L.up; if (on !== L.on) { L.on = on; L.b.style.visibility = on ? 'visible' : ''; }
+    if (on) { tv.copy(o3.position).project(cam); L.b.style.transform = `translate(${((tv.x + 1) * W / 2).toFixed(1)}px,${((1 - tv.y) * H / 2).toFixed(1)}px) translate(-50%,${L.back ? 'calc(24px - 100%)' : '-24px'})`; }
+  });
+  duaMesh.instanceMatrix.needsUpdate = true;
 }
 
 /* ---------- lights, post ---------- */
@@ -1324,7 +1395,7 @@ size(); addEventListener('resize', size);
 
 /* ---------- frame loop ---------- */
 const clock = new THREE.Clock(), snap = location.search.includes('at=');
-let started = false, ft = 0, fn = 0;
+let started = false, ft = 0, fn = -40; // the first frames are start-up work, not this device's real speed
 pose(S.g); cam.position.copy(want); look.copy(wantL);
 { // draw everything once behind the loader, so no shader compiles and no texture uploads in the middle of a scroll
   const was = []; scene.traverse(o => { was.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
@@ -1405,16 +1476,9 @@ renderer.setAnimationLoop(() => {
   turn.rotation.y += (S.rot + t * .12 * slow - turn.rotation.y) * Math.min(1, dt * 5);
 
   /* duas */
-  while (S.duas.length) { S.duas.shift(); spawnDua(); }
-  for (let i = duaL.length - 1; i >= 0; i--) {
-    const L = duaL[i], age = now - L.t0; L.ang += dt * .12 * slow;
-    const up = L.up ? (now - L.up) * 1.4 : 0;
-    L.pivot.position.set(Math.cos(L.ang) * L.r, P + 1.62 + Math.sin(t * 1.5 + L.r * 3) * .04 + up * up * .3, -52 + Math.sin(L.ang) * L.r);
-    L.pivot.scale.setScalar(Math.min(1, age * 1.5));
-    if (up > 18) { scene.remove(L.pivot); duaL.splice(i, 1); }
-  }
+  floatDuas(g, t, now, slow);
 
-  fLight.intensity = E.night * sm(7.6, 8, g) * Math.min(16, 5 + duaL.length * 1.5);
+  fLight.intensity = E.night * sm(7.6, 8, g) * Math.min(16, 5 + duaL.filter(L => L.it).length * 1.5);
 
   /* finale: a wave of lanterns from the first one, then they rise */
   finMesh.visible = g > 8.7;
@@ -1435,15 +1499,16 @@ renderer.setAnimationLoop(() => {
   }
 
   ptr.tap = null; ptr.dist = 0; ptr.dx = ptr.dy = 0;
-  composer.render(dt);
-  if (!started) { started = true; requestAnimationFrame(() => document.documentElement.classList.add('ready')); }
-  ft += dt; fn++;
+  // quality check comes before drawing: a resize clears the canvas, so doing it after would flash an empty frame
+  if (++fn > 0) ft += dt;
   if (fn === 45) {
     const ms = ft / fn * 1000; // each change rebuilds the buffers, so go straight to the level this device can hold
     if (ms > 24 && dpr > .75) { dpr = Math.max(.75, Math.round(dpr * Math.sqrt(17 / ms) * 8) / 8); size(); }
     else if (!small && ms < 14 && dpr < maxDpr) { dpr = Math.min(maxDpr, dpr + .25); size(); }
     ft = fn = 0;
   }
+  composer.render(dt);
+  if (!started) { started = true; requestAnimationFrame(() => document.documentElement.classList.add('ready')); }
 });
 }
 </script>

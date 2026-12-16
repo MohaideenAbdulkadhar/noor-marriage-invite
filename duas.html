@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your duas</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;padding:34px 16px 60px;background:#081226 linear-gradient(#0b1434,#12302f);background-attachment:fixed;color:#fbf3e4;font:17px/1.55 Jost,system-ui,sans-serif}
+main{max-width:640px;margin:auto}
+h1{font:600 clamp(34px,8vw,48px)/1.1 "Cormorant Garamond",Georgia,serif;text-align:center;margin:0 0 6px}
+#info{text-align:center;color:#e9dcc3;margin:0 0 26px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{padding:16px 18px;border-radius:16px;background:rgba(255,248,234,.06);border:1px solid rgba(230,196,124,.45);overflow-wrap:anywhere}
+li p{margin:0 0 10px;font:italic 500 22px/1.4 "Cormorant Garamond",Amiri,serif}
+li div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}
+li button{grid-area:1/2/3/3}
+li b{font-weight:500;color:#e6c47c}
+time{font-size:14px;color:#e9dcc3}
+button{min-height:44px;padding:8px 16px;border-radius:11px;border:1px solid #d98a8a;background:none;color:#ffc9c9;font:inherit;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<main>
+  <h1>Duas from your guests</h1>
+  <p id="info" role="status">Loading…</p>
+  <ul id="list"></ul>
+</main>
+<script>
+// The private key sits after the # in the link, so it never reaches server logs: /duas.html#your-key
+const key = decodeURIComponent(location.hash.slice(1)), info = document.getElementById('info'), list = document.getElementById('list');
+const api = (q, o) => fetch('/api/duas?' + q, {cache: 'no-store', ...o, headers: {'x-key': key}});
+const count = () => { const n = list.children.length; info.textContent = n ? `${n} dua${n > 1 ? 's' : ''}, newest first` : 'No duas yet. They will appear here as guests send them.'; };
+const make = (tag, text) => Object.assign(document.createElement(tag), {textContent: text, dir: 'auto'}); // text only, never HTML
+(async () => {
+  let r; try { r = await api('admin=1'); } catch {}
+  if (!r?.ok) { info.textContent = r?.status === 401 ? 'This link is not right. Please open the full private link, including the part after the # sign.' : r?.status === 503 ? 'The storage is not connected in Vercel yet.' : 'Could not load the duas. Please try again in a minute.'; return; }
+  for (const d of await r.json()) {
+    const li = document.createElement('li'), row = document.createElement('div'), del = make('button', 'Delete');
+    del.onclick = async () => {
+      if (!confirm(`Delete the dua from ${d.name}? This cannot be undone.`)) return;
+      del.disabled = true;
+      const x = await api('id=' + encodeURIComponent(d.id), {method: 'DELETE'}).catch(() => {});
+      if (x?.ok) { li.remove(); count(); } else { del.disabled = false; del.textContent = 'Not deleted, try again'; }
+    };
+    row.append(make('b', d.name), make('time', new Date(d.t).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true})), del);
+    li.append(make('p', d.text), row); list.append(li);
+  }
+  count();
+})();
+</script>
+</body>
+</html>
