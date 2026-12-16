@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noor Imran and Samreen's Nikah</title>
-<meta name="claude:search" content="A scroll-through 3D wedding invitation for a Nikah. Guests descend from a night sky of lanterns to a white-domed mosque, pass through carved doors and an arched hall, light lanterns to reveal the date and venue, then reply and send duas. Gold, ivory and deep teal, with Arabic calligraphy, like an animated Islamic wedding card.">
+<meta name="claude:search" content="A scroll-through 3D wedding invitation for a Nikah. Guests descend from a night sky of lanterns to a white-domed mosque, pass through carved doors and an arched hall, light lanterns to reveal the date and venue, then send duas. Gold, ivory and deep teal, with Arabic calligraphy, like an animated Islamic wedding card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -146,12 +146,10 @@ button,input,textarea{font:inherit;color:inherit}
 .rod{width:100%;height:16px;border-radius:9px;background:linear-gradient(#7a4a22,#3b2010 60%,#6b3f1c);position:relative;z-index:2;box-shadow:0 4px 8px rgba(0,0,0,.4)}
 .rod::before,.rod::after{content:"";position:absolute;top:-4px;width:22px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a8,#b8862f 60%,#6d4a15)}
 .rod::before{left:-12px}.rod::after{right:-12px}
-.silk{width:92%;overflow:hidden;clip-path:inset(0 0 calc((1 - var(--u)) * 100%) 0);transition:clip-path .5s ease-out;padding:26px 18px 30px;display:grid;gap:8px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 12%,transparent 88%,rgba(0,0,0,.25)),var(--c);border-left:2px solid var(--gold2);border-right:2px solid var(--gold2);min-height:250px;align-content:center}
-.scroll .rod:last-child{transform:translateY(calc((var(--u) - 1) * 250px));transition:transform .5s ease-out}
+.silk{width:92%;overflow:hidden;clip-path:inset(0 0 calc((1 - var(--u)) * 100%) 0);transition:clip-path .5s ease-out;padding:26px 18px 30px;display:grid;gap:8px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 12%,transparent 88%,rgba(0,0,0,.25)),var(--c);border-left:2px solid var(--gold2);border-right:2px solid var(--gold2);min-height:180px;align-content:center}
+.scroll .rod:last-child{transform:translateY(calc((var(--u) - 1) * 180px));transition:transform .5s ease-out}
 .silk .ar{color:var(--gold);font-size:20px}
 .silk h3{font-size:clamp(30px,4vw,40px);color:#fff6e2}
-.silk .of{font:italic 500 19px "Cormorant Garamond",serif;color:var(--gold)}
-.silk .par{font-size:17px;color:#f4e8d0}
 .tapnote{text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
 
 /* nikah */
@@ -187,31 +185,10 @@ button,input,textarea{font:inherit;color:inherit}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;color:var(--gold);min-height:32px}
 
-/* reply */
-.mihrab{width:min(640px,100%);border-radius:320px 320px 22px 22px/230px 230px 22px 22px;padding-top:clamp(70px,12vw,110px)}
-label,.lbl{display:block;font-size:15px;color:var(--soft);margin:18px 0 8px;text-align:center}
-.field{width:100%;min-height:50px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,248,234,.08);font-size:18px;text-align:center}
-textarea.field{min-height:96px;text-align:start;resize:vertical}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg input,.lamps input{position:absolute;opacity:0;pointer-events:none}
-.seg label{margin:0;min-height:50px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);font-size:17px}
-.seg input:checked+label{background:linear-gradient(#f3d892,#c99547);color:#2a1606;border-color:var(--gold)}
-.seg input:focus-visible+label,.lamps input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
-.lamps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-.lamps label{margin:0;display:grid;justify-items:center;gap:2px;cursor:pointer;color:var(--soft);font-size:14px;padding:4px 0;min-height:44px}
-.lamps label::before{content:"";width:16px;height:24px;border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:#3a2a1c;border:1px solid var(--gold2);transition:background .3s,box-shadow .3s}
-.lamps label.on::before{background:radial-gradient(circle at 50% 60%,#fff1c4,#ffb64a 60%,#c76f12);box-shadow:0 0 14px #ffb64a}
-.off-guests .guests{opacity:.35;pointer-events:none}
-.sealrow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px;flex-wrap:wrap}
-.seal{--h:0;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;position:relative;background:radial-gradient(circle at 40% 35%,#e65c6b,#a31d33 55%,#6d0f1f);box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.08);font:600 22px "Cormorant Garamond",serif;color:#ffd9c9;touch-action:none;user-select:none;-webkit-user-select:none}
-.seal::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--h) * 360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 61%,#000 62%);mask:radial-gradient(circle,transparent 61%,#000 62%)}
-.sealed .seal{animation:stamp .5s ease-out}
-@keyframes stamp{40%{transform:scale(.86)}}
-.status{text-align:center;margin-top:16px;min-height:1.5em;color:var(--gold)}
-.sent{display:none;text-align:center;margin-top:12px}
-.sealed .sent{display:block}
-
 /* duas */
+label{display:block;font-size:15px;color:var(--soft);margin:18px 0 8px;text-align:center}
+.field{width:100%;min-height:50px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,248,234,.08);font-size:18px;text-align:start}
+textarea.field{min-height:96px;resize:vertical}
 .mine{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
 .mine li{border-left:2px solid var(--gold);padding:6px 12px;background:rgba(255,248,234,.05);border-radius:0 8px 8px 0;font:italic 500 19px "Cormorant Garamond",serif}
 
@@ -304,12 +281,12 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
     <div class="scrolls">
       <button class="scroll" style="--c:#0e4a44" aria-label="Unroll the groom's family scroll">
         <span class="rod"></span>
-        <span class="silk"><span class="ar" lang="ar" dir="rtl">العريس</span><h3 data-c="groom"></h3><span class="of">son of</span><span class="par" data-c="groomParents"></span></span>
+        <span class="silk"><span class="ar" lang="ar" dir="rtl">العريس</span><h3 data-c="groom"></h3></span>
         <span class="rod"></span>
       </button>
       <button class="scroll" style="--c:#6a1f38" aria-label="Unroll the bride's family scroll">
         <span class="rod"></span>
-        <span class="silk"><span class="ar" lang="ar" dir="rtl">العروس</span><h3 data-c="bride"></h3><span class="of">daughter of</span><span class="par" data-c="brideParents"></span></span>
+        <span class="silk"><span class="ar" lang="ar" dir="rtl">العروس</span><h3 data-c="bride"></h3></span>
         <span class="rod"></span>
       </button>
     </div>
@@ -342,29 +319,6 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
     <p class="tapnote">Drag sideways to turn the masjid</p>
     <details><summary>Travel notes</summary><p data-c="notes"></p></details>
   </div>
-</section>
-
-<section class="ch flow" id="reply" data-name="Your reply" style="min-height:220vh">
-  <form class="panel mihrab" id="rsvp" novalidate>
-    <h2>Your Reply</h2>
-    <p class="lead">Kindly reply by <span data-c="replyBy"></span>.</p>
-    <label for="rname">Your name</label>
-    <input class="field" id="rname" name="name" autocomplete="name" placeholder="Your name" required>
-    <span class="lbl">Will you join us?</span>
-    <div class="seg">
-      <input type="radio" name="att" id="att-y" value="yes" checked><label for="att-y">Joyfully attend</label>
-      <input type="radio" name="att" id="att-n" value="no"><label for="att-n">Regretfully decline</label>
-    </div>
-    <div class="guests">
-      <span class="lbl">A lantern for each guest</span>
-      <div class="lamps" id="lamps"></div>
-    </div>
-    <label for="rnote">A note for the family (optional)</label>
-    <textarea class="field" id="rnote" name="note" maxlength="300"></textarea>
-    <div class="sealrow"><button type="submit" class="seal" id="seal" aria-describedby="sealtip">N&amp;S</button><span id="sealtip">Press and hold the seal</span></div>
-    <p class="status" id="rstatus" aria-live="polite"></p>
-    <p class="sent"><a class="btn" id="wa" target="_blank" rel="noopener">Send your reply on WhatsApp</a></p>
-  </form>
 </section>
 
 <section class="ch flow" id="duas" data-name="Your duas" style="min-height:220vh">
@@ -400,8 +354,6 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
 const CONFIG = {
   groom: 'Noor Imran',
   bride: 'Samreen',
-  groomParents: "Father's name & Mother's name",
-  brideParents: "Father's name & Mother's name",
   // Nikah start and end in India time (+05:30). Change the hour here.
   start: '2026-12-28T11:00:00+05:30',
   end:   '2026-12-28T13:00:00+05:30',
@@ -411,7 +363,6 @@ const CONFIG = {
   mapUrl: 'https://share.google/LdKWwLvoF1jyASnpT', // Google Maps link. Empty = search by venue + address
   phone: '',                     // family contact for calls, e.g. '+91 98765 43210'. Empty = no call button
   whatsapp: '',                  // digits with country code, e.g. '919876543210'. Empty = guest picks the chat
-  replyBy: '24 December 2026',
   notes: 'Parking, landmarks and travel notes go here.'
 };
 /* ==================================================================== */
@@ -498,9 +449,9 @@ function tick() {
   scrolls.forEach((s, k) => s.style.setProperty('--u', Math.max(tapU[k], sm(.1 + k * .04, .22 + k * .04, pf))));
   const pn = pl(5);
   for (let k = 0; k < 5; k++) if (pn > .27 + k * .035) S.light(k);
-  if (i === 9 && p > .3) S.wave ||= performance.now() / 1000;
+  if (last && p > .3) S.wave ||= performance.now() / 1000;
   lightAll.hidden = !!S.wave;
-  close.style.setProperty('--a', S.done ? 1 : sm(.72, .88, i === 9 ? p : 0));
+  close.style.setProperty('--a', S.done ? 1 : sm(.72, .88, last ? p : 0));
   requestAnimationFrame(tick);
 }
 
@@ -549,40 +500,6 @@ ven.addEventListener('pointermove', e => { if (drag && e.pointerId === drag.id) 
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => ven.addEventListener(n, () => drag = null));
 $('#rl').addEventListener('click', () => S.rot -= .7);
 $('#rr').addEventListener('click', () => S.rot += .7);
-
-/* reply */
-const form = $('#rsvp'), rname = $('#rname'), status = $('#rstatus'), seal = $('#seal');
-$('#lamps').innerHTML = Array.from({length: 8}, (_, k) => `<input type="radio" name="n" id="n${k + 1}" value="${k + 1}"${k ? '' : ' checked'}><label for="n${k + 1}">${k + 1}</label>`).join('');
-const guests = () => +($('input[name=n]:checked')?.value || 1);
-const paint = () => { $$('#lamps label').forEach((l, k) => l.classList.toggle('on', k < guests())); form.classList.toggle('off-guests', $('#att-n').checked); };
-form.addEventListener('change', paint); paint();
-try {
-  const raw = location.hash.slice(1), h = decodeURIComponent(raw).replace(/[-_]+/g, ' ').trim();
-  if (h && !raw.startsWith('comment-') && !document.getElementById(raw) && !rname.value) rname.value = h;
-} catch {}
-const setH = x => seal.style.setProperty('--h', x);
-function sealIt() {
-  const name = rname.value.trim();
-  if (!name) { status.textContent = 'Please write your name first.'; rname.focus(); return; }
-  const yes = $('#att-y').checked, n = yes ? guests() : 0, note = $('#rnote').value.trim();
-  $('#wa').href = wa(`Assalamu alaikum! RSVP for the Nikah of ${CONFIG.groom} & ${CONFIG.bride} (${D.dateLine})\nName: ${name}\n` +
-    (yes ? `Attending, insha'Allah: ${n} guest${n > 1 ? 's' : ''}` : 'Regretfully unable to attend') + (note ? `\nNote: ${note}` : ''));
-  form.classList.remove('sealed'); void form.offsetWidth; form.classList.add('sealed'); setH(1);
-  status.textContent = (yes ? `Sealed with joy. JazakAllahu khairan, ${name}.` : `Thank you for letting us know, ${name}.`) + ' Now send it to the family.';
-}
-let raf = 0;
-seal.addEventListener('pointerdown', e => {
-  if (!rname.value.trim()) { e.preventDefault(); sealIt(); return; }
-  seal.setPointerCapture(e.pointerId);
-  const t0 = performance.now(); cancelAnimationFrame(raf);
-  const step = () => { const x = Math.min(1, (performance.now() - t0) / 900); setH(x); if (x < 1) raf = requestAnimationFrame(step); else { raf = 0; sealIt(); } };
-  raf = requestAnimationFrame(step);
-});
-const stopHold = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; setH(0); status.textContent = 'Keep holding the seal until the gold ring closes.'; } };
-seal.addEventListener('pointerup', stopHold); seal.addEventListener('pointercancel', stopHold);
-seal.addEventListener('contextmenu', e => e.preventDefault());
-seal.addEventListener('click', e => { if (e.detail > 0) e.preventDefault(); });
-form.addEventListener('submit', e => { e.preventDefault(); sealIt(); });
 
 /* duas */
 const KEY = 'nikah-duas', list = $('#mine'), dua = $('#dua');
@@ -1253,13 +1170,11 @@ const KEYS = [
   [5.6,  [0, 5.4, -66],   [0, 7.2, -83]],
   [6.05, [-9, 5.6, -60],  [-16, 2.9, -66], 2.4],
   [6.6,  [-10.5, 5.1, -59.5], [-16, 2.9, -66], 2.4],
-  [7.05, [6, 3.2, -60],   [20, 4.8, -66]],
-  [7.6,  [9, 3.2, -62],   [22, 4.8, -66]],
-  [8.05, [0, 6.5, -35],   [0, 1.8, -52], -6],
-  [8.6,  [0, 6, -37.5],   [0, 1.8, -52], -6],
-  [9.05, [0, 10, -36],    [0, 3, -70]],
-  [9.6,  [0, 22, -40],    [0, 17, -82]],
-  [10,   [0, 28, -44],    [0, 34, -90]]
+  [7.05, [0, 6.5, -35],   [0, 1.8, -52], -6],
+  [7.6,  [0, 6, -37.5],   [0, 1.8, -52], -6],
+  [8.05, [0, 10, -36],    [0, 3, -70]],
+  [8.6,  [0, 22, -40],    [0, 17, -82]],
+  [9,    [0, 28, -44],    [0, 34, -90]]
 ].map(([t, p, l, sh = 0]) => [t, V3(p), V3(l), sh]);
 let wantSh = 0;
 const want = new THREE.Vector3(), wantL = new THREE.Vector3(), look = new THREE.Vector3(0, 192, -60);
@@ -1320,7 +1235,7 @@ renderer.setAnimationLoop(() => {
   if (tall) {
     let b = sm(2.85, 3, g) * (1 - sm(3.45, 3.7, g)); want.z += 6 * b; want.y += 2 * b; // keep the threshold lanterns in view
     b = sm(5.9, 6.1, g) * (1 - sm(6.75, 6.95, g)); want.x += 2.2 * b; want.y += .85 * b; want.z += 1.9 * b; wantL.y -= 3.4 * b; // model above the pinned panel
-    b = sm(7.85, 8.05, g) * (1 - sm(8.7, 8.9, g)); want.z += 2 * b; wantL.y -= 8 * b; // fountain above the pinned panel
+    b = sm(6.85, 7.05, g) * (1 - sm(7.7, 7.9, g)); want.z += 2 * b; wantL.y -= 8 * b; // fountain above the pinned panel
   }
   moon.position.copy(tall ? (g < 1.5 ? moonTall : moonFin) : moonDir).multiplyScalar(1100); halo.position.copy(moon.position).multiplyScalar(1.01);
   const k = snap ? 1 : 1 - Math.exp(-dt * (S.reduced ? 12 : 3.2));
@@ -1380,12 +1295,12 @@ renderer.setAnimationLoop(() => {
     if (up > 18) { scene.remove(L.pivot); duaL.splice(i, 1); }
   }
 
-  fLight.intensity = E.night * sm(7.6, 8, g) * Math.min(16, 5 + duaL.length * 1.5);
+  fLight.intensity = E.night * sm(6.6, 7, g) * Math.min(16, 5 + duaL.length * 1.5);
 
   /* finale: a wave of lanterns from the first one, then they rise */
-  finMesh.visible = g > 8.7;
+  finMesh.visible = g > 7.7;
   if (finMesh.visible) {
-    const wt = S.wave ? Math.max(now - S.wave, g > 9 ? (S.p - .3) * 30 : 0) : -1;
+    const wt = S.wave ? Math.max(now - S.wave, g > 8 ? (S.p - .3) * 30 : 0) : -1;
     let all = !!S.wave;
     for (let i = 0; i < finN; i++) {
       const L = fin[i], lt = L.d / 9, on = wt >= lt;
