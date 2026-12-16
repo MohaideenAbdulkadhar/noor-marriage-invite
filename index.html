@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#081226 linear-gradient(#0b1434,#2a2350 30%,#12302f 60%,#060b18);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+#gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;touch-action:pan-y}
 h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
 h2{font-size:clamp(38px,6vw,64px);text-shadow:0 2px 24px rgba(0,0,0,.55)}
 p{margin:0}
@@ -34,7 +34,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* loader */
 .loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:18px;background:#070c22;transition:opacity 1.2s,visibility 1.2s;text-align:center}
-.ready .loader{opacity:0;visibility:hidden}
+.ready .loader{opacity:0;visibility:hidden}.ready .moon{animation:none}
 .moon{width:74px;height:74px;border-radius:50%;box-shadow:-14px 8px 0 0 var(--gold);transform:rotate(-20deg);animation:pulse 2.4s ease-in-out infinite}
 .loader p{font:italic 500 22px "Cormorant Garamond",serif;color:var(--soft)}
 @keyframes pulse{50%{opacity:.55}}
@@ -61,6 +61,7 @@ button,input,textarea{font:inherit;color:inherit}
 /* hero: an arched invitation card over the night sky */
 #sky .stage{padding:calc(max(14px,env(safe-area-inset-top)) + 60px) 10px max(12px,env(safe-area-inset-bottom));align-content:stretch;grid-template-rows:minmax(0,1fr);background:none;overflow:clip}
 .frame{position:relative;width:min(94vw,600px,calc((100svh - 80px) * .58));height:100%;max-height:900px;align-self:center;display:grid;align-content:center;justify-items:center;transform:scale(calc(1 + var(--x,0) * .7));opacity:calc(1 - var(--x,0))}
+.frame.off{visibility:hidden}.frame.off *{animation-play-state:paused!important} /* hidden animations still restyle every frame */
 .arch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .arch .o{fill:url(#af);stroke:var(--gold);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:0}
 .arch .pt{fill:url(#gp);stroke:none}
@@ -131,7 +132,9 @@ button,input,textarea{font:inherit;color:inherit}
 .cite{color:#ffe3a6;font-size:16px}
 
 /* threshold */
-#threshold .stage{align-content:end;padding-bottom:9vh;background:linear-gradient(transparent 50%,rgba(6,8,20,.5) 76%,rgba(6,8,20,.5) 94%,transparent)}
+#threshold .stage{align-content:end;gap:6px;padding-bottom:8vh;background:linear-gradient(transparent 46%,rgba(6,8,20,.72) 72%,rgba(6,8,20,.9))}
+#threshold .ar{font-size:clamp(34px,5vw,54px);line-height:1.6;color:var(--gold)}
+#threshold h2{font-size:clamp(28px,4vw,42px)}
 
 /* panels */
 .panel{width:min(760px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -177,7 +180,7 @@ button,input,textarea{font:inherit;color:inherit}
 @media(min-width:901px){#venue.flow{justify-items:end;padding-right:6vw}#duas.flow{justify-items:start;padding-left:6vw}#duas .panel{width:min(560px,100%)}}
 #venue .panel{width:min(480px,100%)}
 @media(max-width:900px){#venue.flow{padding-top:70vh}}
-@media(max-aspect-ratio:4/5){#venue .panel,#duas .panel{position:sticky;top:var(--vt,45vh)}#venue h2,#duas h2{font-size:38px}#duas .lead{display:none}#duas textarea{min-height:72px}#duas .mine{max-height:100px;overflow:auto;margin-top:14px}}
+@media(max-aspect-ratio:4/5){#venue .panel,#duas .panel{position:sticky;top:max(12px,calc(100svh - var(--ph,55vh) - 12px))}#venue h2,#duas h2{font-size:38px}#duas .lead{display:none}#duas textarea{min-height:72px}#duas .mine{max-height:100px;overflow:auto;margin-top:14px}}
 .vname{font:600 clamp(30px,4vw,40px) "Cormorant Garamond",serif;text-align:center}
 .addr{text-align:center;color:var(--soft);margin:6px 0 20px}
 .rot{display:flex;justify-content:center;gap:10px;margin-top:16px}
@@ -201,7 +204,7 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
 .lamps label.on::before{background:radial-gradient(circle at 50% 60%,#fff1c4,#ffb64a 60%,#c76f12);box-shadow:0 0 14px #ffb64a}
 .off-guests .guests{opacity:.35;pointer-events:none}
 .sealrow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px;flex-wrap:wrap}
-.seal{--h:0;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;position:relative;background:radial-gradient(circle at 40% 35%,#e65c6b,#a31d33 55%,#6d0f1f);box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.08);font:600 22px "Cormorant Garamond",serif;color:#ffd9c9;touch-action:none;user-select:none;-webkit-user-select:none}
+.seal{--h:0;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;position:relative;background:radial-gradient(circle at 40% 35%,#e65c6b,#a31d33 55%,#6d0f1f);box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.08);font:600 22px "Cormorant Garamond",serif;color:#ffd9c9;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .seal::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--h) * 360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 61%,#000 62%);mask:radial-gradient(circle,transparent 61%,#000 62%)}
 .sealed .seal{animation:stamp .5s ease-out}
 @keyframes stamp{40%{transform:scale(.86)}}
@@ -287,10 +290,11 @@ textarea.field{min-height:96px;text-align:start;resize:vertical}
   </div>
 </section>
 
-<section class="ch pin" id="threshold" data-name="The threshold" style="height:230vh">
-  <div class="stage shade">
-    <h2>The Threshold</h2>
-    <p class="hint">Trace the star with your finger or mouse, brush the lanterns, or keep scrolling and the doors will open.</p>
+<section class="ch pin" id="threshold" data-name="The doors" style="height:230vh">
+  <div class="stage shade fade" id="welcome">
+    <p class="ar" lang="ar" dir="rtl">ادْخُلُوهَا بِسَلَامٍ آمِنِينَ</p>
+    <h2>“Enter in peace and safety”</h2>
+    <p class="cite">Surah Al-Hijr, 15:46</p>
   </div>
 </section>
 
@@ -475,9 +479,11 @@ let lastX = -1;
 
 const v = ['#v1', '#v2', '#v3'].map($), scrolls = $$('.scroll'), tapU = [0, 0];
 scrolls.forEach((b, i) => b.addEventListener('click', () => { tapU[i] = Math.min(1, tapU[i] + .5); }));
-const close = $('#close'), lightAll = $('#lightAll');
+const welcome = $('#welcome'), close = $('#close'), lightAll = $('#lightAll');
 lightAll.addEventListener('click', () => { S.wave ||= performance.now() / 1000; });
 let cur = -1;
+const seen = new Map(); // write a style only when it changes: an unchanged write still restyles the page
+const put = (e, k, val) => { const m = seen.get(e) || seen.set(e, {}).get(e); if (m[k] !== val) { m[k] = val; e.style.setProperty(k, val); } };
 function tick() {
   const y = scrollY; let i = 0;
   for (let k = 0; k < B.length; k++) if (y >= B[k][0] - 2) i = k;
@@ -487,16 +493,17 @@ function tick() {
   if (i !== cur) { cur = i; dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); }
   const pl = k => Math.min(1, Math.max(0, (y - B[k][0]) / B[k][1]));
   const x = +sm(.08, .46, pl(0)).toFixed(3);
-  if (x !== lastX) { lastX = x; frame.style.setProperty('--x', x); frame.style.visibility = x >= 1 ? 'hidden' : ''; }
+  if (x !== lastX) { lastX = x; frame.style.setProperty('--x', x); frame.classList.toggle('off', x >= 1); }
   const pv = pl(2);
-  [[.02, .12], [.14, .24], [.24, .3]].forEach(([a, b], k) => v[k].style.setProperty('--a', S.reduced ? 1 : sm(a, b, pv)));
+  [[.02, .12], [.14, .24], [.24, .3]].forEach(([a, b], k) => put(v[k], '--a', S.reduced ? 1 : sm(a, b, pv)));
+  put(welcome, '--a', 1 - sm(.34, .48, pl(3))); // clear the doorway as the doors open
   const pf = pl(4);
-  scrolls.forEach((s, k) => s.style.setProperty('--u', Math.max(tapU[k], sm(.1 + k * .04, .22 + k * .04, pf))));
+  scrolls.forEach((s, k) => put(s, '--u', Math.max(tapU[k], sm(.1 + k * .04, .22 + k * .04, pf))));
   const pn = pl(5);
   for (let k = 0; k < 5; k++) if (pn > .27 + k * .035) S.light(k);
   if (i === 9 && p > .3) S.wave ||= performance.now() / 1000;
-  lightAll.hidden = !!S.wave;
-  close.style.setProperty('--a', S.done ? 1 : sm(.72, .88, i === 9 ? p : 0));
+  if (lightAll.hidden !== !!S.wave) lightAll.hidden = !!S.wave;
+  put(close, '--a', S.done ? 1 : sm(.72, .88, i === 9 ? p : 0));
   requestAnimationFrame(tick);
 }
 
@@ -536,8 +543,7 @@ $('#vlinks').replaceChildren(...links.map(([t, h], k) => Object.assign(document.
   {className: k ? 'btn ghost' : 'btn', href: h, target: '_blank', rel: 'noopener', textContent: t})));
 // phones: these panels pin to the bottom edge so the model and the fountain stay in view above them
 for (const p of $$('#venue .panel, #duas .panel')) {
-  const fit = () => p.style.setProperty('--vt', Math.max(12, innerHeight - p.offsetHeight - 12) + 'px');
-  new ResizeObserver(fit).observe(p); addEventListener('resize', fit);
+  new ResizeObserver(() => p.style.setProperty('--ph', p.offsetHeight + 'px')).observe(p);
 }
 const ven = $('#venue'); let drag = null;
 ven.addEventListener('pointerdown', e => { if (!e.target.closest('a,button,summary,details')) drag = {id: e.pointerId, x: e.clientX, r: S.rot}; });
@@ -868,13 +874,16 @@ const moonMat = new THREE.SpriteMaterial({map: moonT, color: new THREE.Color(2.6
 const moon = new THREE.Sprite(moonMat); moon.scale.set(85, 85, 1); moon.position.copy(moonDir).multiplyScalar(1100); skyG.add(moon);
 const haloMat = new THREE.SpriteMaterial({map: glowT, color: 0x8fa2ff, fog: false, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending, opacity: .4});
 const halo = new THREE.Sprite(haloMat); halo.scale.set(420, 420, 1); halo.position.copy(moon.position).multiplyScalar(1.01); skyG.add(halo);
-const cloudMat = new THREE.SpriteMaterial({map: cloudT, depthWrite: false, transparent: true, opacity: .9});
+// clouds: one instanced batch of camera-facing cards (46 sprites were 46 draw calls)
+const cloudMat = new THREE.MeshBasicMaterial({map: cloudT, depthWrite: false, transparent: true, opacity: .9});
+const clouds = [];
 for (let i = 0; i < 46; i++) {
-  const c = new THREE.Sprite(cloudMat), s = 70 + R() * 90;
-  c.scale.set(s * 1.8, s, 1); c.position.set((R() - .5) * 620, 48 + R() * 95, -330 + R() * 560);
-  if (Math.abs(c.position.x) < 40 && c.position.z > 40) c.position.x += 90 * Math.sign(c.position.x || 1);
-  scene.add(c);
+  const s = 70 + R() * 90, c = new THREE.Vector3((R() - .5) * 620, 48 + R() * 95, -330 + R() * 560);
+  if (Math.abs(c.x) < 40 && c.z > 40) c.x += 90 * Math.sign(c.x || 1);
+  clouds.push([c, s]);
 }
+const cloudMesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), cloudMat, clouds.length);
+cloudMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cloudMesh.frustumCulled = false; scene.add(cloudMesh);
 const skyN = small ? 90 : 150, skyL = [];
 const skyMesh = new THREE.InstancedMesh(lanternGeo, new THREE.MeshBasicMaterial({map: lanternT, color: WARM.clone(), fog: false}), skyN);
 skyMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); skyMesh.frustumCulled = false; scene.add(skyMesh);
@@ -886,6 +895,7 @@ while (skyL.length < skyN) {
 /* ---------- ground, garden, pool ---------- */
 {
   const g = mesh(new THREE.PlaneGeometry(4000, 4000), std({map: grassT, roughness: 1})); g.rotation.x = -PI / 2; scene.add(g);
+  g.layers.enable(1);
 }
 const plinth = mesh(new THREE.BoxGeometry(80, P, 116), [mSand, mSand, mFloor, mSand, mSand, mSand], 0, P / 2, -49); scene.add(plinth);
 for (const s of [-1, 1]) {
@@ -1091,17 +1101,13 @@ for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
   if (d < 1.4 || d > 2.2) continue;
   for (const off of [0, PI / 4]) poly([0, 1, 2, 3].map(k => [(cx + Math.cos(off + k * PI / 2) * .36) * U, (cy + Math.sin(off + k * PI / 2) * .36) * U]));
 }
-segs.sort((a, b) => Math.hypot(a[0] + a[2], a[1] + a[3]) - Math.hypot(b[0] + b[2], b[1] + b[3]));
-let drawn = -1;
-function drawStar(rev) {
-  const n = Math.round(rev * segs.length); if (n === drawn) return; drawn = n;
-  sx.clearRect(0, 0, 1024, 1024); sx.lineCap = 'round'; sx.strokeStyle = '#ffe4a8'; sx.lineWidth = 6; sx.shadowColor = '#ffb347'; sx.shadowBlur = 12;
-  sx.beginPath(); for (let i = 0; i < n; i++) { const s = segs[i]; sx.moveTo(512 + s[0], 512 + s[1]); sx.lineTo(512 + s[2], 512 + s[3]); } sx.stroke();
-  starT.needsUpdate = true;
-}
-drawStar(0);
+sx.lineCap = 'round'; sx.strokeStyle = '#ffe4a8'; sx.lineWidth = 6; sx.shadowColor = '#ffb347'; sx.shadowBlur = 12;
+sx.beginPath(); for (const q of segs) { sx.moveTo(512 + q[0], 512 + q[1]); sx.lineTo(512 + q[2], 512 + q[3]); } sx.stroke();
 mesh(new THREE.CircleGeometry(2.95, 64), std({color: 0x17353d, roughness: .25}), 0, P + .02, 5.8, scene).rotation.x = -PI / 2;
-mesh(new THREE.PlaneGeometry(5.9, 5.9), new THREE.MeshBasicMaterial({map: starT, transparent: true, depthWrite: false, color: new THREE.Color(2, 1.6, 1.1)}), 0, P + .04, 5.8, scene).rotation.x = -PI / 2;
+const starM = mesh(new THREE.CircleGeometry(2.95, 64), new THREE.MeshBasicMaterial({map: starT, transparent: true, depthWrite: false, color: new THREE.Color(2, 1.6, 1.1)}), 0, P + .04, 5.8, scene); starM.rotation.x = -PI / 2;
+// painted once, then revealed from the centre by scaling the disc and its texture together: nothing is re-uploaded while scrolling
+const drawStar = rev => { const k = Math.max(.001, rev); starM.scale.setScalar(k); starT.repeat.set(k, k); starT.offset.set((1 - k) / 2, (1 - k) / 2); };
+drawStar(0);
 const thL = [-3.5, 3.5].map(x => { const L = lantern(2.4, 1); L.pivot.position.set(x, P + 9.4, 1.3); scene.add(L.pivot); return L; });
 const thLight = new THREE.PointLight(0xffb060, 0, 14, 1.6); thLight.position.set(0, P + 5.5, 3); scene.add(thLight);
 
@@ -1165,6 +1171,29 @@ const turn = new THREE.Group(); turn.position.y = 1.18; dio.add(turn);
   mesh(new THREE.BoxGeometry(4.6, .1, 3.3), mSand, 0, .05, -.1, turn);
   mesh(new THREE.BoxGeometry(.6, .03, .9), std({color: 0x6fa6c0, roughness: .05, metalness: .3}), 0, .02, 2.1, turn);
 }
+/* phones stall on draw calls, not triangles: weld each group's still pieces into one mesh per material */
+function bake(root, keep = []) {
+  root.updateMatrixWorld(true);
+  const inv = root.matrixWorld.clone().invert(), bins = new Map(), old = [];
+  const cut = (g, s, n) => { const r = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'uv']) { const a = g.attributes[k]; r.setAttribute(k, new THREE.BufferAttribute(a.array.slice(s * a.itemSize, Math.min(s + n, a.count) * a.itemSize), a.itemSize)); } return r; };
+  const walk = o => {
+    if (keep.includes(o)) return;
+    if (o.isMesh && !o.isInstancedMesh && o.geometry.attributes.normal && o.geometry.attributes.uv) {
+      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, mats = [o.material].flat(), m = inv.clone().multiply(o.matrixWorld);
+      const parts = mats.length > 1 ? g.groups.map(p => [p.start, p.count, mats[p.materialIndex]]) : [[0, Infinity, mats[0]]];
+      for (const [s, n, mat] of parts) { if (!bins.has(mat)) bins.set(mat, []); bins.get(mat).push(cut(g, s, n).applyMatrix4(m)); }
+      old.push(o);
+    }
+    o.children.forEach(walk);
+  };
+  walk(root);
+  old.forEach(o => o.removeFromParent());
+  for (const [mat, list] of bins) root.add(new THREE.Mesh(mergeGeometries(list), mat));
+}
+bake(mosque, doors.map(d => d[0])); bake(hall); bake(yard); bake(can, nkL.map(L => L.pivot)); bake(turn); bake(dio, [turn]);
+// the pool mirrors only layer 1: sky, ground and masjid (mirroring everything doubled the draw calls)
+water.camera.layers.set(1);
+for (const o of [skyG, plinth, mosque]) o.traverse(c => c.layers.enable(1));
 /* fixed lanterns: hall, chandelier, arcades */
 const fixed = [];
 for (const z of [-4, -8, -23, -27]) fixed.push([0, P + 8.6, z]);
@@ -1202,6 +1231,7 @@ function spawnDua() {
 /* ---------- lights, post ---------- */
 const hemi = new THREE.HemisphereLight(0xffffff, 0x5a4a3a, .6); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 2); scene.add(sun);
+scene.traverse(o => { if (o.isLight) o.layers.enable(1); }); // same lights in the pool's reflection, so it reuses the same shaders
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: small ? 0 : 4}));
 composer.addPass(new RenderPass(scene, cam));
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .7, .5, 1.05); composer.addPass(bloom);
@@ -1276,12 +1306,15 @@ addEventListener('pointermove', e => {
 }, {passive: true});
 addEventListener('pointerdown', e => { ptr.x = e.clientX; ptr.y = e.clientY; if (!blocked(e)) ptr.tap = [e.clientX, e.clientY]; }, {passive: true});
 const tv = new THREE.Vector3();
-const scr = o => { o.getWorldPosition(tv).project(cam); return [(tv.x + 1) * innerWidth / 2, (1 - tv.y) * innerHeight / 2, tv.z]; };
+const scr = o => { o.getWorldPosition(tv).project(cam); return [(tv.x + 1) * W / 2, (1 - tv.y) * H / 2, tv.z]; };
 const near = (o, x, y, r) => { const [a, b, z] = scr(o); return z < 1 && Math.hypot(a - x, b - y) < r; };
 
 /* ---------- size ---------- */
+const cv = renderer.domElement; let W = 0, H = 0, D = 0;
 function size() {
-  const w = innerWidth, h = innerHeight, a = w / h;
+  const w = cv.clientWidth, h = cv.clientHeight, a = w / h;
+  if (w === W && h === H && dpr === D) return; // the canvas is 100lvh tall, so a phone's address bar sliding in or out rebuilds nothing
+  W = w; H = h; D = dpr;
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
   composer.setPixelRatio(dpr); composer.setSize(w, h);
   water.getRenderTarget().setSize(Math.round(w * dpr * .5), Math.round(h * dpr * .5));
@@ -1293,7 +1326,10 @@ size(); addEventListener('resize', size);
 const clock = new THREE.Clock(), snap = location.search.includes('at=');
 let started = false, ft = 0, fn = 0;
 pose(S.g); cam.position.copy(want); look.copy(wantL);
-renderer.compile(scene, cam);
+{ // draw everything once behind the loader, so no shader compiles and no texture uploads in the middle of a scroll
+  const was = []; scene.traverse(o => { was.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+  composer.render(0); was.forEach(([o, v, f]) => { o.visible = v; o.frustumCulled = f; });
+}
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), .1), t = clock.elapsedTime, g = S.g, now = performance.now() / 1000;
   const slow = S.reduced ? .35 : 1;
@@ -1329,6 +1365,8 @@ renderer.setAnimationLoop(() => {
     o3.updateMatrix(); skyMesh.setMatrixAt(i, o3.matrix);
   }
   skyMesh.instanceMatrix.needsUpdate = true;
+  clouds.forEach(([c, s], i) => { o3.position.copy(c); o3.quaternion.copy(cam.quaternion); o3.scale.set(s * 1.8, s, 1); o3.updateMatrix(); cloudMesh.setMatrixAt(i, o3.matrix); });
+  cloudMesh.instanceMatrix.needsUpdate = true;
 
   /* threshold: trace the star, brush the lanterns, open the doors */
   if (g > 2.85 && g < 3.95) {
@@ -1400,10 +1438,10 @@ renderer.setAnimationLoop(() => {
   composer.render(dt);
   if (!started) { started = true; requestAnimationFrame(() => document.documentElement.classList.add('ready')); }
   ft += dt; fn++;
-  if (fn === 90) {
-    const ms = ft / fn * 1000;
-    if (ms > 28 && dpr > .75) { dpr = Math.max(.75, dpr - .25); size(); }
-    else if (ms < 14 && dpr < maxDpr) { dpr = Math.min(maxDpr, dpr + .25); size(); }
+  if (fn === 45) {
+    const ms = ft / fn * 1000; // each change rebuilds the buffers, so go straight to the level this device can hold
+    if (ms > 24 && dpr > .75) { dpr = Math.max(.75, Math.round(dpr * Math.sqrt(17 / ms) * 8) / 8); size(); }
+    else if (!small && ms < 14 && dpr < maxDpr) { dpr = Math.min(maxDpr, dpr + .25); size(); }
     ft = fn = 0;
   }
 });
