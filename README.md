@@ -8,6 +8,7 @@ The invitation is one static file, `index.html`. three.js and the fonts load fro
 
 Open `index.html` and change the `CONFIG` block near the bottom (search for `EDIT THE INVITATION DETAILS HERE`):
 
+- `groomParents`, `brideParents` — shown on the family scrolls
 - `start` / `end` — Nikah time in India time, e.g. `2026-12-28T11:00:00+05:30`
 - `venue`, `address`, `mapUrl` — venue name, street address (hidden while empty) and the Google Maps link
 - `whatsapp` — family number with country code, digits only (the venue's WhatsApp button; duas go here while online saving is off)
